@@ -11,7 +11,7 @@
     "widthCm": 16.5,
     "heightCm": 24,
     "colorPrinting": true,
-    "pageCountPublic": null,
+    "pageCountPublic": 384,
     "binding": "Bìa mềm",
     "isbn": "978-632-00-7880-6"
   },
@@ -28,7 +28,7 @@
       "paper": "Giấy nhập khẩu",
       "paperGsm": 80,
       "numberedPrintRun": null,
-      "priceVnd": null,
+      "priceVnd": 450000,
       "artworkPath": null,
       "orderUrl": null,
       "salesState": "pending"
@@ -41,7 +41,7 @@
       "paper": "Giấy nhập khẩu",
       "paperGsm": 100,
       "numberedPrintRun": 365,
-      "priceVnd": null,
+      "priceVnd": 750000,
       "artworkPath": null,
       "orderUrl": null,
       "salesState": "pending"
