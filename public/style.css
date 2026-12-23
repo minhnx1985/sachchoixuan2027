@@ -173,3 +173,6 @@ header .brand-logo {width:48px}
 .book-info p {margin-top:16px}
 .edition-cover {display:block;width:min(100%,240px);height:auto;margin:0 auto 20px;object-fit:contain}
 @media(max-width:640px) {.edition-cover {width:min(100%,220px)}}
+
+.publisher .publisher-logo {display:block;width:44px;height:auto;flex-shrink:0}
+@media(max-width:640px){.publisher .publisher-logo {width:40px}.publisher {gap:12px}}

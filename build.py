@@ -169,9 +169,9 @@ def build(pack, out):
 <section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="illustrator">Họa sĩ minh họa</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
 <section id="doc-thu" class="intro"><h2>Đọc thử</h2><div><p>{sample}</p></div></section>
 <section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending else ''}</section></main>
-<footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><span>Nhà xuất bản Hà Nội</span></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
+<footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><img class="publisher-logo" src="/brand/nxb-ha-noi.png" width="512" height="512" alt="Nhà xuất bản Hà Nội"><span>Nhà xuất bản Hà Nội</span></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
     (out/'index.html').write_text(html)
-    for name in ['brand/nha-nam.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js']:
+    for name in ['brand/nha-nam.png', 'brand/nxb-ha-noi.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js']:
         asset(ROOT/name,name)
 
 
