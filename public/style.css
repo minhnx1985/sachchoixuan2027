@@ -43,3 +43,8 @@ main>section:not(.hero){border-top:1px solid var(--line);padding:clamp(40px,6vw,
   @keyframes open-profile{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes soft-backdrop{from{opacity:0}to{opacity:1}}
 }
+.brand-logo{display:block;width:58px;height:auto}
+.brand-link{display:inline-block;vertical-align:middle}
+.publisher{display:flex;align-items:center;gap:18px}
+.publisher .brand-logo{width:48px}
+@media(max-width:640px){.brand-logo{width:46px}.publisher .brand-logo{width:44px}}
