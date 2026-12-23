@@ -98,7 +98,9 @@ def build(pack, out):
             physical = item['previewPage']
             if pdf and type(physical) is int and 0 < physical <= (preview['pdfPageCount'] or float('inf')):
                 article += ' '+pdf_link('Đọc thử bài này',physical)
-            rows.append(f'<div class="row" id="{eid}" tabindex="-1"><div>{article}<p class="entry-intro">{escape(SUMMARIES[eid])}</p><small>'+ ' · '.join(credits)+f'</small></div><span>{page or ""}</span></div>')
+            summary = SUMMARIES[eid]
+            intro = f'<p class="entry-intro">{escape(summary)}</p>' if summary else ''
+            rows.append(f'<div class="row" id="{eid}" tabindex="-1"><div>{article}{intro}<small>'+ ' · '.join(credits)+f'</small></div><span>{page or ""}</span></div>')
         groups.append(f'<section id="g-{group["id"]}" tabindex="-1"><h3>{group["title"]}</h3><p class="section-intro">{escape(SECTIONS[group["id"]])}</p>'+''.join(rows)+'</section>')
     press_photos = json.loads((ROOT/'portraits/sources.json').read_text())
     grid, profiles = [], []

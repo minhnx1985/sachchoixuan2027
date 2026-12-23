@@ -28,7 +28,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
     assert.ok(button.y + button.height <= cover.y && button.y + button.height <= 844);
     console.log('CTA', width, Math.round(button.y), await p.locator('figure img').evaluate(img=>img.currentSrc));
   }
-  assert.equal(await p.locator('.entry-intro').count(),49);
+  assert.equal(await p.locator('.entry-intro').count(),45);
   assert.equal(await p.locator('.section-intro').count(),9);
   await p.locator('.contents nav a[href="#g-tho"]').click();
   await p.waitForFunction(()=>Math.abs(document.querySelector('#g-tho').getBoundingClientRect().top-24)<3);

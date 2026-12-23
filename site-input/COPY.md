@@ -60,7 +60,7 @@ Bạn có thể tìm một bài để đọc trước, hoặc bấm vào tên ng
 
 **Người góp mặt**
 
-Từ người viết, người dịch đến những người làm nên các trang sách, mời bạn gặp những cái tên đã cùng chúng tôi chuẩn bị Nhã Tập đầu tiên này.
+Những người đã cùng chúng tôi chuẩn bị Nhã Tập đầu tiên này.
 
 Tìm kiếm · Tìm theo tên  
 Dòng khi không có kết quả · Chưa tìm thấy tên này. Thử một cách viết khác.  
