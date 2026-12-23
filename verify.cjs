@@ -32,7 +32,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal(await p.locator('.section-intro').count(),9);
   await p.locator('.contents nav a[href="#g-tho"]').click();
   await p.waitForFunction(()=>Math.abs(document.querySelector('#g-tho').getBoundingClientRect().top-24)<3);
-  for (const [alias, name] of [['Luong Viet Dung','Uyên Thiểm'],['Vu Hoang Linh','Linh Vũ'],['Tung Nam','Nguyễn Tùng Lâm']]) {
+  for (const [alias, name] of [['Tran Hoang Cuong','Hoàng Cương'],['Luong Viet Dung','Uyên Thiểm'],['Vu Hoang Linh','Linh Vũ'],['Tung Nam','Nguyễn Tùng Lâm']]) {
     await p.locator('input').fill(alias);
     const card=p.locator('.person:visible');
     assert.equal(await card.last().locator('span').last().textContent(),name);

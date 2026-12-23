@@ -64,7 +64,7 @@ SUMMARIES = {
     'mua-xuan-dep-nhat': 'Bản nhạc có khuông và lời để bạn hát về ngày Tết bên ông bà, cha mẹ và người thương.',
 }
 
-ALIASES = {'uyen-thiem': 'Lương Việt Dũng', 'linh-vu': 'Vũ Hoàng Linh', 'nguyen-tung-lam': 'Tùng Nâm'}
+ALIASES = {'hoang-cuong': 'Trần Hoàng Cương', 'uyen-thiem': 'Lương Việt Dũng', 'linh-vu': 'Vũ Hoàng Linh', 'nguyen-tung-lam': 'Tùng Nâm'}
 
 PROFILE_NOTES = {
     'andy-soloman': 'Những bức hình chụp ở Bình Đà năm 1993 ghi lại cảnh mua bán pháo khi Tết đến gần. Qua ống kính của ông, một cái chợ làng trở thành tư liệu về phong tục ngày xuân.',
