@@ -76,7 +76,13 @@ def build(pack, out):
             pending = True
         price = ed['priceVnd']
         edition_cover = f'''<img class="edition-cover" src="{cover_path}" width="{cover_width}" height="{cover_height}" srcset="{', '.join(cover_variants)}" sizes="(max-width:640px) 220px, 240px" loading="lazy" alt="Bìa 1 Sách chơi xuân – {escape(ed['label'])}">'''
-        editions.append('<article>'+edition_cover+'<h3>' +escape(ed['label'])+'</h3>'+para(blocks('Các ấn bản')[3+i].split('\n')[1])+(para(f'{price:,}'.replace(',','.')+' ₫') if price is not None else '')+action+'</article>')
+        details = [('Hình thức', ed['binding']), ('Giấy in', f"{ed['paper']} {ed['paperGsm']} g/m²")]
+        if ed.get('edgeFinish'):
+            details.append(('Hoàn thiện', ed['edgeFinish']))
+        details_html = '<dl class="edition-specs">' + ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k,v in details) + '</dl>'
+        limited = f'<p class="edition-limited">{ed["numberedPrintRun"]} bản đánh số</p>' if ed.get('numberedPrintRun') else ''
+        price_html = ('<p class="edition-price"><small>Giá bìa</small><strong>'+f'{price:,}'.replace(',','.')+' ₫</strong></p>') if price is not None else ''
+        editions.append(f'<article class="edition edition--{escape(ed["id"])}"><div class="edition-art">'+edition_cover+'</div><div class="edition-body"><h3>'+escape(ed['label'])+'</h3>'+price_html+details_html+limited+action+'</div></article>')
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
     purchase = link('#an-ban','Xem các ấn bản','class="cta"') if sales else ''
     hero = blocks('Hero')
