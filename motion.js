@@ -13,22 +13,18 @@ await loadScript('./vendor/ScrollTrigger.min.js');
 
 const {gsap, ScrollTrigger} = window;
 gsap.registerPlugin(ScrollTrigger);
-gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-  // Only the three editorial passages move. Each tween follows native scrolling.
-  for (const section of document.querySelectorAll('#mo-sach, .features, #an-ban')) {
-    const heading = section.matches('.features')
-      ? section.previousElementSibling : section.querySelector('h2');
-    const details = section.matches('.features')
-      ? section.querySelector('article:nth-child(2) h3') : section.querySelector('p');
-    const travel = matchMedia('(max-width:640px)').matches ? 5 : 10;
-    gsap.timeline({
-      defaults: {ease:'power1.out'},
-      scrollTrigger: {trigger:section, start:'top 95%', end:'top 62%', scrub:true}
-    }).from(heading, {y:travel, duration:1})
-      .from(details, {y:travel / 2, duration:0.8}, 0.2);
-  }
-  // A name search changes the vertical position of the editions section.
-  const observer = new ResizeObserver(() => ScrollTrigger.refresh());
-  observer.observe(document.querySelector('#nguoi'));
-  return () => observer.disconnect();
+const media = gsap.matchMedia();
+media.add({
+  allowed: '(prefers-reduced-motion: no-preference)',
+  desktop: '(min-width: 781px)'
+}, ({conditions}) => {
+  if (!conditions.allowed) return;
+  const distance = conditions.desktop ? 12 : 5;
+  const opening = document.querySelector('#mo-sach');
+  const timeline = gsap.timeline({
+    defaults: {ease: 'none'},
+    scrollTrigger: {trigger: opening, start: 'top bottom', end: 'center 50%', scrub: true}
+  });
+  timeline.from(opening.querySelector('.sprig'), {y: distance, rotation: -2, duration: 1})
+    .from(opening.querySelector('h2'), {y: distance / 3, duration: .7}, .15);
 });

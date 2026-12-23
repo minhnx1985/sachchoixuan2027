@@ -23,6 +23,7 @@ def build(pack, out):
     toc, people, cfg = map(data, ['toc', 'contributors', 'site-config'])
     names = {p['id']: p['name'] for p in people}
     works = {k: [] for k in names}
+    roles = {k: set() for k in names}
     copy = (pack / 'COPY.md').read_text()
     def blocks(section):
         return re.split(r'\n\n+', copy.split('\n## ' + section + '\n')[1].split('\n## ')[0].strip())
@@ -74,13 +75,28 @@ def build(pack, out):
         else:
             pending = True
         price = ed['priceVnd']
-        editions.append('<article><h3>'+escape(ed['label'])+'</h3>'+para(blocks('Các ấn bản')[3+i].split('\n')[1])+(para(f'{price:,}'.replace(',','.')+' ₫') if price is not None else '')+action+'</article>')
+        edition_cover = f'''<img class="edition-cover" src="{cover_path}" width="{cover_width}" height="{cover_height}" srcset="{', '.join(cover_variants)}" sizes="(max-width:640px) 220px, 240px" loading="lazy" alt="Bìa 1 Sách chơi xuân – {escape(ed['label'])}">'''
+        editions.append('<article>'+edition_cover+'<h3>' +escape(ed['label'])+'</h3>'+para(blocks('Các ấn bản')[3+i].split('\n')[1])+(para(f'{price:,}'.replace(',','.')+' ₫') if price is not None else '')+action+'</article>')
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
     purchase = link('#an-ban','Xem các ấn bản','class="cta"') if sales else ''
     hero = blocks('Hero')
     featured = blocks('Mấy trang chúng tôi muốn mời bạn mở trước')
-    actions = [link('#xxix-dau-do-day','Xem bài thơ trong mục lục'), link('#mot-ngay-o-cam-pha','Một ngày ở Cẩm Phả')+' '+link('#tren-canh-dong-vang','Trên cánh đồng vàng'),person('che-lan-vien','Xem bốn bài thơ')]
-    features = ''.join('<article><h3>'+featured[i][4:]+'</h3>'+para(featured[i+1])+'<div class="feature-links">'+a+'</div></article>' for i,a in zip((0,3,6), actions))
+    entries = {entry['id']: entry for group in toc for entry in group['entries']}
+    manuscript_links = []
+    for eid in ('mot-ngay-o-cam-pha', 'tren-canh-dong-vang'):
+        entry = entries[eid]
+        folio = f'<span class="folio">tr. {entry["printPage"]}</span>' if entry['printPage'] else ''
+        manuscript_links.append(f'<a href="#{eid}">{escape(entry["title"])}{folio}</a>')
+    actions = [
+        link('#xxix-dau-do-day', 'Xem bài thơ trong mục lục'),
+        ''.join(manuscript_links),
+        person('che-lan-vien', 'Xem bốn bài thơ'),
+    ]
+    features = []
+    for i, action in zip((0, 3, 6), actions):
+        features.append('<article><h3>'+featured[i][4:]+'</h3>'+para(featured[i+1])+
+                        '<div class="feature-links">'+action+'</div></article>')
+    features = ''.join(features)
     groups = []
     for group in toc:
         rows = []
@@ -90,6 +106,7 @@ def build(pack, out):
             for c in item['credits']:
                 pid, role = c['personId'], c['role']
                 if pid:
+                    roles[pid].add(role)
                     credits.append(person(pid,names[pid]+{'author':'','translator':' dịch','interviewer':' thực hiện'}[role]))
                     works[pid].append(link('#'+eid,title)+f'<small>{ROLES[role]} · {group["title"]}'+(f' · tr. {page}' if page else '')+'</small>')
                 else:
@@ -121,7 +138,10 @@ def build(pack, out):
             label = escape(source_photo['label']) if not source_photo['source'] or source_photo['source'].startswith('#') else link(source_photo['source'],source_photo['label'])
             credit = '<small class="photo-credit">Ảnh: '+label+'</small>'
         avatar = '<span aria-hidden="true" class="avatar">'+avatar+'</span>'
-        grid.append(f'<button class="person" data-alias="{escape(ALIASES.get(pid, EMPTY))}" data-person="{pid}">{avatar}<span>{name}</span></button>')
+        if 'minh họa' in (p.get('extraCredit') or {}).get('label', '').lower():
+            roles[pid].add('illustrator')
+        role_list = ' '.join(sorted(roles[pid]))
+        grid.append(f'<button class="person" data-roles="{role_list}" data-alias="{escape(ALIASES.get(pid, EMPTY))}" data-person="{pid}">{avatar}<span>{name}</span></button>')
         bio = p['bio'] if p.get('bioSourceUrl') and p['bio'] else p['bookIntro']
         note = PROFILE_NOTES.get(pid, '')
         if pid == 'nhuoc-lac':
@@ -130,15 +150,25 @@ def build(pack, out):
         profiles.append(f'<template id="p-{pid}">{avatar}<h2 id="dialog-title">{name}</h2>'+para(bio)+(para(note) if note else '')+credit+'<h3>Trong Sách chơi xuân</h3>'+escape(extra)+''.join('<div class="work">'+w+'</div>' for w in works[pid])+(para('Có tên trong danh sách người góp mặt trên bìa Nhã Tập I.') if not works[pid] and not extra and 'trên bìa' not in bio else '')+'</template>')
     meta = [s.split(' · ',1)[1].strip() for s in blocks('Metadata')[0].splitlines()]
     sample = pdf_link('Mở PDF đọc thử') if pdf else ('Bản đọc thử sẽ được bổ sung tại đây.' if preview['state']=='pending' else 'Tạm thời chưa mở được bản đọc thử. Vui lòng thử lại sau.')
+    specs = cfg['bookSpecs']
+    fmt = lambda v: str(v).replace('.', ',')
+    fields = [
+        ('Tên sách', f"{cfg['title']} {cfg['subtitle']} (Nhã Tập I)"),
+        ('Kích thước', f"{fmt(specs['widthCm'])} × {fmt(specs['heightCm'])} cm"),
+        ('Số trang', str(specs['pageCountPublic']) if specs['pageCountPublic'] else 'Đang cập nhật'),
+        ('Hình thức', specs['binding'] + ', in màu toàn bộ.'),
+        ('Mã ISBN', specs['isbn']),
+    ]
+    book_info = '<div class="book-info"><h3>Thông tin ấn phẩm</h3><dl>' + ''.join('<div><dt>'+escape(k)+':</dt><dd>'+escape(v)+'</dd></div>' for k,v in fields) + '</dl><p>Sách do '+escape(cfg['brand'])+' và '+escape(cfg['publisher'])+' liên kết ấn hành.</p></div>'
     html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{meta[0]}</title><meta name="description" content="{meta[1]}"><meta property="og:title" content="{meta[0]}"><meta property="og:description" content="{meta[1]}"><meta property="og:type" content="website"><meta property="og:image" content="/images/cover/cover-front.webp"><link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="stylesheet" href="/style.css"><script defer src="/main.js"></script></head><body>
 <a class="skip" href="#main">Đến nội dung chính</a><header><a class="brand-link" href="#main"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"></a><nav>{nav}{purchase}</nav></header><main id="main">
-<section class="hero"><div><div class="series">雅集 NHÃ TẬP I</div><h1>Sách chơi xuân</h1><div class="year">Đinh Mùi 2027</div><h2>{hero[1].strip('*')}</h2>{para(hero[2])}{purchase or link('#muc-luc','Xem mục lục','class="cta"')} {pdf_link('Đọc thử') if pdf else ''}</div><figure><img src="{cover_path}" width="{cover_width}" height="{cover_height}" srcset="{', '.join(cover_variants)}" sizes="(max-width:640px) 280px, (max-width:780px) 36vw, min(35vw, 442px)" fetchpriority="high" alt="{hero[-1].split(' · ')[1]}"></figure></section>
+<section class="hero"><div><div class="series"><span lang="zh">雅集</span> NHÃ TẬP I</div><h1>Sách chơi <span>xuân</span></h1><div class="year">Đinh Mùi 2027</div><h2>{hero[1].strip('*')}</h2>{para(hero[2])}{purchase or link('#muc-luc','Xem mục lục','class="cta"')} {pdf_link('Đọc thử') if pdf else ''}</div><figure><img src="{cover_path}" width="{cover_width}" height="{cover_height}" srcset="{', '.join(cover_variants)}" sizes="(max-width:640px) 280px, (max-width:780px) 36vw, min(35vw, 442px)" fetchpriority="high" alt="{hero[-1].split(' · ')[1]}"></figure></section>
 <section id="mo-sach" class="intro"><div class="opening-title"><h2>Mở sách đầu năm</h2><img class="sprig" loading="lazy" src="/art/flower.webp" width="345" height="366" alt=""></div><div>{''.join(map(para,blocks('Mở sách đầu năm')))}</div></section>
-<section><h2>Những nội dung đặc biệt nhất trong tập sách này:</h2><div class="features">{features}</div></section>
+<section class="rare"><h2>Những nội dung đặc biệt nhất trong tập sách này:</h2><div class="features">{features}</div></section>
 <section id="muc-luc"><h2>Mục lục</h2><div class="contents"><nav aria-label="Chuyên mục">{''.join(link('#g-'+g['id'],g['title']) for g in toc)}</nav><div>{''.join(groups)}</div></div></section>
-<section id="nguoi"><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}<input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
-<section id="doc-thu" class="intro"><h2>Đọc thử</h2><div>{para(blocks('Đọc thử')[1])}<p>{sample}</p></div></section>
-<section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{para(blocks('Các ấn bản')[1])}<small>Khổ 17 × 25 cm · In màu{(' · '+str(cfg['bookSpecs']['pageCountPublic'])+' trang') if cfg['bookSpecs']['pageCountPublic'] else ''}</small><div class="editions">{''.join(editions)}</div>{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending else ''}</section></main>
+<section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="illustrator">Họa sĩ minh họa</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
+<section id="doc-thu" class="intro"><h2>Đọc thử</h2><div><p>{sample}</p></div></section>
+<section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending else ''}</section></main>
 <footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><span>Nhà xuất bản Hà Nội</span></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
     (out/'index.html').write_text(html)
     for name in ['brand/nha-nam.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js']:

@@ -54,6 +54,16 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal((await p.locator('.row>span').allTextContents()).filter(Boolean).length,47);
   assert.equal(await p.locator('#tet-cua-nguoi-gai-mong button').count(),2);
   assert.equal(await p.locator('.person').count(),51);
+  const roleFilter = p.getByRole('combobox', {name:'Lọc người góp mặt theo vai trò'});
+  await roleFilter.selectOption('illustrator');
+  assert.equal(await p.locator('.person:visible').count(),3);
+  await roleFilter.selectOption('translator');
+  await p.locator('input').fill('Vu Hoang Linh');
+  assert.equal(await p.locator('.person:visible').count(),1);
+  assert.equal(await p.locator('.person:visible').getAttribute('data-person'),'linh-vu');
+  await p.locator('input').fill('');
+  await roleFilter.selectOption('');
+
   for(const [pid,n] of [['hien-trang',4],['le-bich',2],['anh-tram',1]]){
    const card=p.locator('.person[data-person="'+pid+'"]');
    if(width<641)await card.tap();else await card.click();

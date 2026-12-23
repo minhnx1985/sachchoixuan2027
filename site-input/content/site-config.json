@@ -8,10 +8,12 @@
   "heroImage": "/images/cover/cover-front.webp",
   "canonicalUrl": null,
   "bookSpecs": {
-    "widthCm": 17,
-    "heightCm": 25,
+    "widthCm": 16.5,
+    "heightCm": 24,
     "colorPrinting": true,
-    "pageCountPublic": null
+    "pageCountPublic": null,
+    "binding": "Bìa mềm",
+    "isbn": "978-632-00-7880-6"
   },
   "preview": {
     "state": "pending",

@@ -74,8 +74,6 @@ Nút đóng · Đóng
 
 **Đọc thử**
 
-Mời bạn mở vài trang Nhã Tập trước khi cuốn sách đến tay mình.
-
 Khi có PDF · Mở PDF đọc thử  
 Khi chưa có PDF · Bản đọc thử sẽ được bổ sung tại đây.  
 Khi tệp lỗi · Tạm thời chưa mở được bản đọc thử. Vui lòng thử lại sau.  
@@ -85,10 +83,9 @@ Khi có trang xem mẫu cho bài cụ thể · Đọc thử bài này
 
 **Các ấn bản**
 
-Một cuốn để đọc trong những ngày Tết, cũng có thể gói lại đem tặng người mình muốn rủ chơi xuân.
+**Thông tin ấn phẩm**
 
-Thông tin chung · Khổ 17 × 25 cm · In màu  
-Số trang dùng cấu hình sản xuất. Nếu chưa duyệt số cuối, khách chỉ thấy khổ và kỹ thuật in.
+Thông tin chung lấy từ cấu hình sản xuất: tên sách, kích thước, số trang, hình thức, ISBN và đơn vị liên kết ấn hành.
 
 **Bản thường**  
 Bìa mềm, in trên giấy nhập khẩu 80 g/m².

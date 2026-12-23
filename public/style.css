@@ -48,3 +48,128 @@ main>section:not(.hero){border-top:1px solid var(--line);padding:clamp(40px,6vw,
 .publisher{display:flex;align-items:center;gap:18px}
 .publisher .brand-logo{width:48px}
 @media(max-width:640px){.brand-logo{width:46px}.publisher .brand-logo{width:44px}}
+
+/* Title spread and the inner pages of the anthology. */
+:root {
+  --paper:#faf7ed;
+  --ink:#222c24;
+  --green:#214b3c;
+  --line:#c7c7b5;
+  --title-stock:#193d33;
+  --seal:#8d302a;
+}
+::selection {background:#e7d9af;color:var(--ink)}
+header {border-bottom:0;padding:10px 0}
+header nav {gap:clamp(16px,3vw,44px)}
+header nav a {font-size:16px}
+header .brand-logo {width:48px}
+.hero {
+  position:relative;
+  background:var(--title-stock);
+  box-shadow:0 0 0 100vmax var(--title-stock);
+  clip-path:inset(0 -100vmax);
+  color:var(--paper);
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  gap:9%;
+  padding:clamp(40px,5vw,76px) 0;
+}
+.hero .series {
+  display:flex;align-items:center;gap:12px;
+  color:#e6d9b2;letter-spacing:.08em;
+}
+.hero .series span {font:normal 25px/1 Georgia,serif;letter-spacing:.03em}
+.hero h1 {font-size:clamp(64px,6.9vw,100px);line-height:1.06;margin:.25em 0 .14em}
+@media(min-width:781px){.hero h1 span{display:block}}
+.hero .year {font-size:clamp(28px,2.7vw,40px);color:#e6d9b2}
+.hero h2 {font-size:clamp(21px,1.8vw,27px);max-width:32ch;margin:1.4em 0 .45em}
+.hero p {max-width:54ch;color:#f1ecdd}
+.hero a {color:var(--paper)}
+.hero .cta {background:var(--paper);color:var(--title-stock)}
+.hero :focus-visible {outline-color:#f3cc91}
+.hero figure {width:100%;max-width:410px;justify-self:end;margin:0}
+#mo-sach {align-items:start}
+.opening-title .sprig {width:clamp(98px,10vw,144px);margin:22px 0 0}
+#mo-sach p:first-child {font-size:clamp(21px,1.7vw,25px);line-height:1.55}
+.rare>h2 {max-width:25ch;text-wrap:balance}
+.features {border:0;padding:0;gap:clamp(22px,3vw,48px);align-items:start}
+.features article {border-top:1px solid var(--line);padding-top:18px}
+.features article:nth-child(2) {border-top:3px double var(--seal)}
+.features article:nth-child(2) h3 {color:var(--seal);font-size:clamp(33px,3.35vw,48px)}
+.feature-links a {max-width:100%}
+.features article:nth-child(2) .feature-links a {
+  width:100%;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);text-decoration:none;
+}
+.folio {font:italic 16px/1.5 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--seal);white-space:nowrap}
+.contents {grid-template-columns:minmax(185px,.72fr) minmax(0,2fr);gap:9%}
+.contents nav {border-top:1px solid var(--green);padding-top:8px}
+.contents nav a {position:relative;padding:5px 8px 5px 18px;line-height:1.4}
+.contents nav a[aria-current] {color:var(--seal);font-weight:650}
+.contents nav a[aria-current]::before {content:"";position:absolute;left:0;width:9px;border-top:2px solid currentColor}
+.contents section+section {margin-top:clamp(36px,6vw,80px)}
+.contents h3 {font-size:clamp(32px,3.2vw,46px);text-wrap:balance}
+.section-intro {font-style:italic;color:#465746}
+.row {font-size:clamp(21px,1.75vw,26px)}
+.row>span {font:italic 20px/1.55 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--seal)}
+.row small {font-size:14px}
+.directory-tools {display:flex;align-items:end;justify-content:space-between;gap:24px}
+.directory-tools p {margin:12px 0 0}
+.directory-tools input {width:min(32%,320px);border:0;border-bottom:1px solid var(--green);padding-inline:4px;border-radius:0}
+.grid {margin-top:28px;gap:22px 14px}
+.person {border-top:1px solid var(--line);padding:14px 2px 0;color:var(--ink)}
+.person .avatar:has(img:not([hidden])) {border-color:transparent}
+.person .avatar {width:clamp(62px,6.7vw,94px)}
+.person>span:last-child {font:normal 18px/1.3 Georgia,serif;text-wrap:balance}
+#doc-thu {border-block-color:var(--green)}
+@media(max-width:780px){
+  .hero {gap:5%}
+  .features {gap:34px}
+  .directory-tools {display:block}
+  .directory-tools input {width:min(100%,380px);margin-top:20px}
+}
+@media(max-width:640px){
+  header {display:flex;align-items:center;gap:12px;padding:9px 0}
+  header .brand-logo {width:39px}
+  header nav {gap:0 12px;justify-content:flex-end}
+  header nav a {font-size:14px}
+  .hero {padding:32px 0}
+  .hero h1 {font-size:clamp(43px,12.4vw,72px)}
+  .hero .year {font-size:28px}
+  .hero figure {margin:26px auto 0;width:min(76%,280px)}
+  .hero h2 {font-size:23px}
+  .opening-title .sprig {width:65px;margin:0}
+  .contents {grid-template-columns:1fr;gap:24px}
+  .contents nav {gap:0 10px}
+  .contents nav a {padding-inline:0}
+  .contents nav a[aria-current]::before {display:none}
+  .contents nav a[aria-current] {text-decoration:underline}
+  .grid {gap:16px 8px}
+  .person>span:last-child {font-size:16px}
+  .features article:nth-child(2) h3 {font-size:34px}
+}
+@media(max-height:540px) and (min-width:641px){
+  .contents nav {max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+
+.directory-fields {display:flex;gap:14px;align-items:center;max-width:100%}
+.directory-fields input {width:clamp(150px,17vw,240px)}
+.directory-fields select {
+  min-height:46px;max-width:100%;border:0;border-bottom:1px solid var(--green);
+  border-radius:0;background:transparent;color:var(--green);padding:8px 3px;
+  font:500 15px/1.5 system-ui,sans-serif;
+}
+.directory-fields select:focus-visible {outline:3px solid #9e292f;outline-offset:2px}
+@media(max-width:780px){
+  .directory-fields{margin-top:20px}
+  .directory-fields input{margin:0;min-width:0;flex:1}
+}
+
+/* Thông tin ấn phẩm và ảnh bìa 1 của hai ấn bản. */
+.book-info {margin-top:24px;max-width:640px}
+.book-info h3 {margin:0 0 16px}
+.book-info dl {margin:0;border-top:1px solid var(--line)}
+.book-info dl div {display:grid;grid-template-columns:minmax(100px, 32%) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.book-info dt {font-weight:600;color:var(--green)}
+.book-info dd {margin:0;overflow-wrap:anywhere}
+.book-info p {margin-top:16px}
+.edition-cover {display:block;width:min(100%,240px);height:auto;margin:0 auto 20px;object-fit:contain}
+@media(max-width:640px) {.edition-cover {width:min(100%,220px)}}

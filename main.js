@@ -31,15 +31,21 @@ dialog.addEventListener('keydown', event => {
     (event.shiftKey ? controls.at(-1) : controls[0]).focus();
   }
 });
-document.querySelector('input').addEventListener('input', event => {
-  const query = fold(event.target.value);
+const nameSearch = document.querySelector('input');
+const roleFilter = document.querySelector('.directory-fields select');
+function filterDirectory() {
+  const query = fold(nameSearch.value);
   let count = 0;
   for (const card of cards) {
-    card.hidden = !fold(card.lastElementChild.textContent + ' ' + card.dataset.alias).includes(query);
+    const matchesName = fold(card.lastElementChild.textContent + ' ' + card.dataset.alias).includes(query);
+    const matchesRole = !roleFilter.value || card.dataset.roles.split(' ').includes(roleFilter.value);
+    card.hidden = !(matchesName && matchesRole);
     if (!card.hidden) count++;
   }
   document.querySelector('[role=status]').textContent = count ? count + ' người góp mặt' : 'Chưa tìm thấy tên này. Thử một cách viết khác.';
-});
+}
+nameSearch.addEventListener('input', filterDirectory);
+roleFilter.addEventListener('change', filterDirectory);
 
 // Let the first page load finish before preparing the editorial transitions.
 const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -49,9 +55,19 @@ function prepareMotion() {
   motionRequested = true;
   import('./motion.js').catch(() => { /* The static page remains fully readable. */ });
 }
-if (document.readyState === 'complete') prepareMotion();
-else window.addEventListener('load', prepareMotion, {once:true});
-motionAllowed.addEventListener('change', prepareMotion);
+function watchOpening() {
+  if (!motionAllowed.matches || navigator.connection?.saveData || motionRequested) return;
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      prepareMotion();
+    }
+  });
+  observer.observe(document.querySelector('#mo-sach'));
+}
+if (document.readyState === 'complete') watchOpening();
+else window.addEventListener('load', watchOpening, {once:true});
+motionAllowed.addEventListener('change', watchOpening);
 
 // Native modal dismissal also restores focus to the opening credit.
 dialog.addEventListener('click', event => {
@@ -71,3 +87,19 @@ contentsNav.addEventListener('click', event => {
   section.focus({preventScroll:true});
   section.scrollIntoView({behavior:motionAllowed.matches ? 'smooth' : 'instant', block:'start'});
 });
+
+// Mark the current chapter as the reader moves through the printed contents.
+const chapterLinks = new Map([...contentsNav.querySelectorAll('a')].map(link => [link.hash.slice(1), link]));
+const visibleChapters = new Set();
+const chapterObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleChapters.add(entry.target.id);
+    else visibleChapters.delete(entry.target.id);
+  }
+  const current = [...chapterLinks.keys()].find(id => visibleChapters.has(id));
+  for (const [id, link] of chapterLinks) {
+    if (id === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}, {rootMargin:'0px 0px -65% 0px'});
+for (const id of chapterLinks.keys()) chapterObserver.observe(document.getElementById(id));
