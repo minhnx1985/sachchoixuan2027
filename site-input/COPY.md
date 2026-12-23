@@ -44,7 +44,7 @@ Liên kết riêng · Một ngày ở Cẩm Phả · Trên cánh đồng vàng.
 
 ### Bốn bài thơ từ di cảo Chế Lan Viên
 
-Gần cuối Nhã Tập, bạn sẽ lại gặp hoa lê. Người đem cành hoa đến là Chế Lan Viên, trong bài *Mở và khép*. Bài thơ ấy cùng *Tôi viết cho người...*, *Lãnh đạm* và *Ngày trống không* là bốn bài thơ từ di cảo của ông, lần đầu được xuất bản trong tập sách này.
+Gần cuối Nhã Tập, bạn sẽ lại gặp hoa lê. Người đem cành hoa đến là Chế Lan Viên, trong bài *Mở và khép*. Bài thơ ấy cùng *Tôi viết cho người...*, *Lãnh đạm* và *Ngày trống không* là bốn bài thơ từ di cảo của ông được giới thiệu trong Nhã Tập I.
 
 Liên kết · Xem bốn bài thơ → mở hồ sơ Chế Lan Viên để thấy đủ bốn mục.
 
