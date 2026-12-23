@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.taste-skill/
+node_modules/
+evidence/
+AUDIT-*.md
+DOI-CHIEU-ANH.md
+COMPLETION-REPORT.md

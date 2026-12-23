@@ -1,0 +1,452 @@
+[
+  {
+    "id": "andy-soloman",
+    "name": "Andy Soloman",
+    "bio": "Andy Soloman là nhiếp ảnh gia từng sống và làm việc tại Việt Nam. Trong Nhã Tập I, ông góp phóng sự ảnh “Pháo Xuân”.",
+    "bioSourceUrl": "https://andysoloman.com/about/",
+    "portrait": null,
+    "bookIntro": "Andy Soloman góp bài “Pháo Xuân” trong Nhã Tập I."
+  },
+  {
+    "id": "anh-tram",
+    "name": "Anh Trâm",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Anh Trâm thực hiện “Người tìm mình trên núi cao” trong Nhã Tập I."
+  },
+  {
+    "id": "anne-carson",
+    "name": "Anne Carson",
+    "bio": "Anne Carson là nhà thơ, tiểu luận gia và dịch giả Canada. Bà nghiên cứu văn học cổ điển Hy Lạp và thường đan xen thơ, tiểu luận, dịch thuật trong cùng một tác phẩm. Bà được trao giải Nobel Văn chương năm 2026.",
+    "bioSourceUrl": "https://www.poetryfoundation.org/poets/anne-carson",
+    "portrait": {
+      "path": "/images/authors/anne-carson.webp",
+      "assetFile": "assets/authors/anne-carson.webp",
+      "credit": "Jay Dixit",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anne_Carson,_poet,_at_the_2024_National_Book_Awards.jpg",
+      "changes": "Thu nhỏ và chuyển WebP."
+    },
+    "bookIntro": "Anne Carson góp bài “XXIX” trong Nhã Tập I."
+  },
+  {
+    "id": "che-lan-vien",
+    "name": "Chế Lan Viên",
+    "bio": "Chế Lan Viên (1920–1989) tên khai sinh là Phan Ngọc Hoan, tác giả các tập thơ Điêu tàn và Ánh sáng và phù sa.",
+    "bioSourceUrl": "https://baotangvanhoc.vn/giai-thuong-ho-chi-minh/dot-1/nha-tho-che-lan-vien-1920-1989/",
+    "portrait": null,
+    "bookIntro": "Nhã Tập I in bốn bài thơ từ di cảo Chế Lan Viên, đều lần đầu được xuất bản."
+  },
+  {
+    "id": "chu-viet-ha",
+    "name": "Chu Việt Hà",
+    "bio": "Chu Việt Hà là nhiếp ảnh gia sinh tại Bắc Ninh, được biết đến qua ảnh đường phố.",
+    "bioSourceUrl": "https://www.fujifilm-x.com/vi-vn/photographers/chu-vi-t-h/",
+    "portrait": null,
+    "bookIntro": "Chu Việt Hà góp bài “Xuân Hà Nội” trong Nhã Tập I."
+  },
+  {
+    "id": "d-h-lawrence",
+    "name": "D. H. Lawrence",
+    "bio": "D. H. Lawrence là nhà văn Anh. Ngoài tiểu thuyết và truyện ngắn, ông còn viết thơ, kịch, tiểu luận và du ký.",
+    "bioSourceUrl": "https://www.poetryfoundation.org/poets/d-h-lawrence",
+    "portrait": null,
+    "bookIntro": "D. H. Lawrence góp bài “Hai chú chim xanh” trong Nhã Tập I."
+  },
+  {
+    "id": "do-bich-thuy",
+    "name": "Đỗ Bích Thúy",
+    "bio": "Đỗ Bích Thúy là nhà văn quê Hà Giang. Miền núi phía Bắc là một không gian quen thuộc trong các sáng tác của chị.",
+    "bioSourceUrl": "https://thuvien.vnthuquan.org/Truyen/TacGia/do-bich-thuy-1833",
+    "portrait": null,
+    "bookIntro": "Đỗ Bích Thúy góp bài “Người thân” trong Nhã Tập I."
+  },
+  {
+    "id": "do-phan",
+    "name": "Đỗ Phấn",
+    "bio": "Đỗ Phấn là họa sĩ và nhà văn. Ông viết tản văn, truyện ngắn và tiểu thuyết.",
+    "bioSourceUrl": "https://nhandan.vn/viet-de-song-post321952.html",
+    "portrait": null,
+    "bookIntro": "Đỗ Phấn góp bài “Con dê trong nghệ thuật tạo hình Việt” trong Nhã Tập I."
+  },
+  {
+    "id": "do-tuan-anh",
+    "name": "Đỗ Tuấn Anh",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Đỗ Tuấn Anh dịch “Hai chú chim xanh” trong Nhã Tập I."
+  },
+  {
+    "id": "hien-trang",
+    "name": "Hiền Trang",
+    "bio": "Hiền Trang viết truyện ngắn và tiểu thuyết, trong đó có Giấc mộng lang thang trên đồng cỏ úa và Chopin biến mất. Ở Nhã Tập I, cô góp một truyện ngắn và ba bản dịch.",
+    "bioSourceUrl": "https://nhanam.vn/hien-trang",
+    "portrait": null,
+    "bookIntro": "Hiền Trang góp truyện ngắn “Con hổ cuối cùng” và dịch ba tác phẩm của Anne Carson, Virginia Woolf và Úc Đạt Phu."
+  },
+  {
+    "id": "ho-anh-thai",
+    "name": "Hồ Anh Thái",
+    "bio": "Hồ Anh Thái viết truyện ngắn và tiểu thuyết. Ông thuộc thế hệ nhà văn Việt Nam trưởng thành sau năm 1975.",
+    "bioSourceUrl": "https://vanvn.vn/nha-van-ho-anh-thai/",
+    "portrait": null,
+    "bookIntro": "Hồ Anh Thái góp bài “Đôi giày ở cửa Phật” trong Nhã Tập I."
+  },
+  {
+    "id": "hoang-cuong",
+    "name": "Hoàng Cương",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Hoàng Cương góp bài “Tình tự mùa xuân” trong Nhã Tập I."
+  },
+  {
+    "id": "huynh-trong-khang",
+    "name": "Huỳnh Trọng Khang",
+    "bio": "Huỳnh Trọng Khang là nhà văn quê Châu Đốc, An Giang. Anh viết truyện ngắn và tiểu thuyết.",
+    "bioSourceUrl": "https://vanvn.vn/tac-gia-tre-huynh-trong-khang-o-tphcm/",
+    "portrait": null,
+    "bookIntro": "Huỳnh Trọng Khang góp bài “Chờ khi sâu nở” trong Nhã Tập I."
+  },
+  {
+    "id": "kawabata-yasunari",
+    "name": "Kawabata Yasunari",
+    "bio": "Kawabata Yasunari là nhà văn Nhật Bản, tác giả Vũ nữ Izu và Xứ tuyết.",
+    "bioSourceUrl": "https://www.ndl.go.jp/portrait/e/datas/6086",
+    "portrait": {
+      "path": "/images/authors/kawabata-yasunari.webp",
+      "assetFile": "assets/authors/kawabata-yasunari.webp",
+      "credit": "Ảnh tư liệu, tác giả ảnh chưa rõ",
+      "license": "Public domain theo hồ sơ Commons",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Yasunari_Kawabata_1938.jpg#Licensing",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yasunari_Kawabata_1938.jpg",
+      "changes": "Thu nhỏ và chuyển WebP."
+    },
+    "bookIntro": "Kawabata Yasunari góp bài “Châu chấu và dế chuông” trong Nhã Tập I."
+  },
+  {
+    "id": "le-bich",
+    "name": "Lê Bích",
+    "bio": "Lê Bích, còn được biết đến với tên Lê Bích bụng phệ, có cuốn Người nói đạo lý thường sống khá giả do Nhã Nam và Nhà xuất bản Hà Nội ấn hành.",
+    "bioSourceUrl": "https://vovworld.vn/vi-VN/tap-chi-van-nghe/nguoi-noi-dao-ly-thuong-song-kha-gia-gieu-nhai-hai-huoc-ve-nhung-trao-luu-rong-tuech-de-kiem-loi-2107269.vov5",
+    "portrait": null,
+    "bookIntro": "Lê Bích góp hai mục “Bí kíp sống khỏe” và “Bí kíp sống ảo” trong phần Hương vị Tết."
+  },
+  {
+    "id": "le-hong-lam",
+    "name": "Lê Hồng Lâm",
+    "bio": "Lê Hồng Lâm là nhà báo và nhà phê bình điện ảnh.",
+    "bioSourceUrl": "https://dantri.com.vn/tac-gia/le-hong-lam-2801.htm",
+    "portrait": null,
+    "bookIntro": "Lê Hồng Lâm góp bài “Điện ảnh Việt bước ra thế giới” trong Nhã Tập I."
+  },
+  {
+    "id": "le-khai-viet",
+    "name": "Lê Khải Việt",
+    "bio": "Lê Khải Việt là tác giả hai tập truyện ngắn Chuyến bay tháng Ba và Khi trẻ người ta nghĩ khác.",
+    "bioSourceUrl": "https://theoffingmag.com/contributor/le-khai-viet/",
+    "portrait": null,
+    "bookIntro": "Lê Khải Việt góp bài “Cái Tết bên kia khu rừng” trong Nhã Tập I."
+  },
+  {
+    "id": "linh-vu",
+    "name": "Linh Vũ",
+    "bio": "Linh Vũ dịch tập thơ Thời gian là một người mẹ của Ocean Vuong.",
+    "bioSourceUrl": "https://binhbanbook.com/san-pham/tap-tho-thoi-gian-la-mot-nguoi-me-ocean-vuong-linh-vu-dich-nha-nam/",
+    "portrait": null,
+    "bookIntro": "Linh Vũ dịch “Gửi Sara” trong Nhã Tập I."
+  },
+  {
+    "id": "linhrab",
+    "name": "LinhRab",
+    "bio": "LinhRab là tác giả bộ truyện tranh Cuộc phiêu lưu của Dế Út.",
+    "bioSourceUrl": "https://nxbkimdong.com.vn/cuoc-phieu-luu-cua-de-ut-phan-ba",
+    "portrait": null,
+    "bookIntro": "LinhRab góp bài “Chàng dê cổ lỗ sĩ” trong Nhã Tập I."
+  },
+  {
+    "id": "mai-anh-tuan",
+    "name": "Mai Anh Tuấn",
+    "bio": "Mai Anh Tuấn viết phê bình văn học và điện ảnh.",
+    "bioSourceUrl": "https://congthuong.vn/nha-phe-binh-dien-anh-van-hoc-mai-anh-tuan-toi-khong-chap-nhan-nhung-dao-dien-xoang-xinh-232066.html",
+    "portrait": null,
+    "bookIntro": "Mai Anh Tuấn góp bài “An Nam thuở ấy, soi mình trong mắt lữ khách phương xa” trong Nhã Tập I."
+  },
+  {
+    "id": "nam-thi",
+    "name": "Nam Thi",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Nam Thi góp bài “Thức giấc” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-bao-sinh",
+    "name": "Nguyễn Bảo Sinh",
+    "bio": "Nguyễn Bảo Sinh là nhà thơ dân gian ở Hà Nội.",
+    "bioSourceUrl": "https://vnexpress.net/tac-gia/nguyen-bao-sinh-1551.html",
+    "portrait": null,
+    "bookIntro": "Nguyễn Bảo Sinh góp bài “Lục bát mùa xuân” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-hoang-dieu-thuy",
+    "name": "Nguyễn Hoàng Diệu Thủy",
+    "bio": "Nguyễn Hoàng Diệu Thủy là biên tập viên sách và thường tham gia các cuộc trò chuyện về văn chương và việc đọc.",
+    "bioSourceUrl": "https://nhanam.vn/nguyen-hoang-dieu-thuy",
+    "portrait": null,
+    "bookIntro": "Nguyễn Hoàng Diệu Thủy góp bài “Chị đẹp và tờ vé số” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-huy-thiep",
+    "name": "Nguyễn Huy Thiệp",
+    "bio": "Nguyễn Huy Thiệp (1950–2021) là nhà văn, tác giả các truyện ngắn Tướng về hưu và Những ngọn gió Hua Tát.",
+    "bioSourceUrl": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-5-giai-thuong-nha-nuoc/nha-van-nguyen-huy-thiep-1950-2021/",
+    "portrait": null,
+    "bookIntro": "Nguyễn Huy Thiệp góp bài “Trên cánh đồng vàng” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-khac-ngan-vi",
+    "name": "Nguyễn Khắc Ngân Vi",
+    "bio": "Nguyễn Khắc Ngân Vi viết văn và từng học văn học so sánh tại Đại học Phúc Đán, Thượng Hải.",
+    "bioSourceUrl": "https://vanvn.vn/nha-van-viet-bang-trai-nghiem-va-bieu-hien/",
+    "portrait": null,
+    "bookIntro": "Nguyễn Khắc Ngân Vi góp bài “Một vệt gần giống nụ cười” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-manh-hung",
+    "name": "Nguyễn Mạnh Hùng",
+    "bio": "Nguyễn Mạnh Hùng là đồng tác giả Những món ăn nuôi ta lớn cùng Phạm Trung Tuyến và Nguyễn Hoàng Diệu Thủy.",
+    "bioSourceUrl": "https://phucvu.thuvientphcm.org.vn/Item/ItemDetail/838628",
+    "portrait": null,
+    "bookIntro": "Nguyễn Mạnh Hùng góp bài “Canh hoa atiso nấu chân giò” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-manh-tien",
+    "name": "Nguyễn Mạnh Tiến",
+    "bio": "Nguyễn Mạnh Tiến là tác giả Những đỉnh núi du ca, một công trình tìm hiểu đời sống và văn hóa của người H’Mông.",
+    "bioSourceUrl": "https://phucvu.thuvientphcm.org.vn/Item/ItemDetail/754638",
+    "portrait": null,
+    "bookIntro": "Nguyễn Mạnh Tiến góp bài “Tết của người gái Mông” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-minh-tien",
+    "name": "Nguyễn Minh Tiến",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Nguyễn Minh Tiến góp bài “Bún gạo lứt trộn chay” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-ngoc-thuan",
+    "name": "Nguyễn Ngọc Thuần",
+    "bio": "Nguyễn Ngọc Thuần là nhà văn quê Bình Thuận, tác giả Vừa nhắm mắt vừa mở cửa sổ.",
+    "bioSourceUrl": "https://www.nxbtre.com.vn/tac-gia/nguyen-ngoc-thuan-3530.html",
+    "portrait": null,
+    "bookIntro": "Nguyễn Ngọc Thuần góp bài “Biển bắt đầu từ nơi không nhìn thấy” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-thi-hau",
+    "name": "Nguyễn Thị Hậu",
+    "bio": "Nguyễn Thị Hậu là nhà nghiên cứu khảo cổ học, tác giả của tập tùy bút Sài Gòn bao giờ cũng thế.",
+    "bioSourceUrl": "https://vanvn.vn/tien-si-khao-co-nguyen-thi-hau-sai-gon-voi-toi-la-nguoi-thuong/",
+    "portrait": null,
+    "bookIntro": "Nguyễn Thị Hậu góp bài “Sài Gòn - ký ức về một thời đã qua” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-thi-nhu-hien",
+    "name": "Nguyễn Thị Như Hiền",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Nguyễn Thị Như Hiền góp bài “Đất nở hoa” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-thi-thu-hue",
+    "name": "Nguyễn Thị Thu Huệ",
+    "bio": "Nguyễn Thị Thu Huệ là cây bút truyện ngắn của văn học Việt Nam thời kỳ Đổi mới.",
+    "bioSourceUrl": "https://vanvn.vn/nha-van-nguyen-thi-thu-hue-tieu-su-van-hoc/",
+    "portrait": null,
+    "bookIntro": "Nguyễn Thị Thu Huệ góp bài “Giấc mơ tái sinh” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-truong-quy",
+    "name": "Nguyễn Trương Quý",
+    "bio": "Nguyễn Trương Quý là nhà văn và họa sĩ, sinh tại Hà Nội. Anh từng học kiến trúc trước khi làm báo và xuất bản.",
+    "bioSourceUrl": "https://nhanam.vn/nguyen-truong-quy",
+    "portrait": null,
+    "bookIntro": "Nguyễn Trương Quý góp bài “Gió ơi đưa hồn về làng cũ” trong Nhã Tập I."
+  },
+  {
+    "id": "nguyen-tung-lam",
+    "name": "Nguyễn Tùng Lâm",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Nguyễn Tùng Lâm, còn được biết đến với tên họa sĩ Tùng Nâm, tham gia biên tập bản thảo và góp tranh minh họa cho Nhã Tập I. Anh cùng Phạm Viết Nam và Phạm Ngọc Điệp thực hiện phần minh họa của ấn phẩm.",
+    "extraCredit": {
+      "label": "Biên tập và minh họa"
+    }
+  },
+  {
+    "id": "nguyen-vinh-tien",
+    "name": "Nguyễn Vĩnh Tiến",
+    "bio": "Nguyễn Vĩnh Tiến làm thơ, sáng tác nhạc và làm kiến trúc.",
+    "bioSourceUrl": "https://www.vannghedanang.org.vn/tho-nguyen-vinh-tien-8828.html",
+    "portrait": null,
+    "bookIntro": "Nguyễn Vĩnh Tiến góp “Sớm Xuân” ở phần Thơ và “Mùa xuân đẹp nhất” ở phần Hương vị Tết."
+  },
+  {
+    "id": "nhuoc-lac",
+    "name": "Nhược Lạc",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Nhược Lạc có tên trong danh sách người góp mặt trên bìa Nhã Tập I.",
+    "extraCredit": null
+  },
+  {
+    "id": "ocean-vuong",
+    "name": "Ocean Vuong",
+    "bio": "Ocean Vuong sinh tại Sài Gòn và lớn lên ở Hoa Kỳ. Anh viết thơ và tiểu thuyết, trong đó có tập thơ Night Sky with Exit Wounds và tiểu thuyết On Earth We’re Briefly Gorgeous.",
+    "bioSourceUrl": "https://poets.org/poet/ocean-vuong",
+    "portrait": {
+      "path": "/images/authors/ocean-vuong.webp",
+      "assetFile": "assets/authors/ocean-vuong.webp",
+      "credit": "slowking4",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocean_Vuong_(cropped).jpg",
+      "changes": "Bản cắt từ nguồn Commons, thu nhỏ và chuyển WebP."
+    },
+    "bookIntro": "Ocean Vuong góp bài “Gửi Sara” trong Nhã Tập I."
+  },
+  {
+    "id": "pham-cong-luan",
+    "name": "Phạm Công Luận",
+    "bio": "Phạm Công Luận viết về văn hóa và ký ức đô thị Sài Gòn. Ông là tác giả bộ Sài Gòn chuyện đời của phố.",
+    "bioSourceUrl": "https://nhandan.vn/nguoi-luu-giu-hon-do-thi-post730953.html",
+    "portrait": null,
+    "bookIntro": "Phạm Công Luận góp bài “Sài Gòn bày biện quán cà phê” trong Nhã Tập I."
+  },
+  {
+    "id": "pham-ngoc-diep",
+    "name": "Phạm Ngọc Điệp",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Phạm Ngọc Điệp thiết kế bìa Sách chơi xuân Đinh Mùi 2027 và là một trong ba họa sĩ minh họa cho ấn phẩm. Ngoài bức bìa có đàn dê trên sườn núi, bạn còn có thể gặp phần việc của họa sĩ ở những trang bên trong Nhã Tập.",
+    "extraCredit": {
+      "label": "Minh họa và thiết kế bìa"
+    }
+  },
+  {
+    "id": "pham-trung-tuyen",
+    "name": "Phạm Trung Tuyến",
+    "bio": "Phạm Trung Tuyến là nhà báo, từng làm việc tại VOV Giao thông. Anh còn viết dưới bút danh Lão Phạm.",
+    "bioSourceUrl": "https://nhanam.vn/pham-trung-tuyen",
+    "portrait": null,
+    "bookIntro": "Phạm Trung Tuyến góp bài “Dưới tro còn đó than hồng” trong Nhã Tập I."
+  },
+  {
+    "id": "pham-viet-nam",
+    "name": "Phạm Viết Nam",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Phạm Viết Nam góp tranh minh họa cho Sách chơi xuân Đinh Mùi 2027. Cùng Nguyễn Tùng Lâm và Phạm Ngọc Điệp, họa sĩ tham gia thực hiện phần hình ảnh cho văn tập, nơi tranh xuất hiện bên những bài thơ, truyện ngắn và tản văn.",
+    "extraCredit": {
+      "label": "Minh họa"
+    }
+  },
+  {
+    "id": "phan-thi-vang-anh",
+    "name": "Phan Thị Vàng Anh",
+    "bio": "Phan Thị Vàng Anh viết truyện ngắn, tản văn và thơ. Các tác phẩm của chị có Khi người ta trẻ, Gửi VB và Chuyện nhà Tí (và chuyện nhiều nhà khác).",
+    "bioSourceUrl": "https://vanvn.vn/nha-van-phan-thi-vang-anh-tai-xuat-voi-chuyen-nha-ti/",
+    "portrait": null,
+    "bookIntro": "Phan Thị Vàng Anh góp bài “Trường hợp “thất sủng” ở một vùng quê” trong Nhã Tập I."
+  },
+  {
+    "id": "tran-dan",
+    "name": "Trần Dần",
+    "bio": "Trần Dần (1926–1997) là nhà thơ và nhà văn. Trong Nhã Tập I có thiên truyện Một ngày ở Cẩm Phả, đề năm 1965.",
+    "bioSourceUrl": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-2-giai-thuong-nha-nuoc/tran-dan-1926-1997/",
+    "portrait": null,
+    "bookIntro": "Trần Dần góp bài “Một ngày ở Cẩm Phả” trong Nhã Tập I."
+  },
+  {
+    "id": "tran-quang-duc",
+    "name": "Trần Quang Đức",
+    "bio": "Trần Quang Đức là tác giả và dịch giả, sinh tại Hải Phòng. Anh nghiên cứu văn hóa và trang phục Việt Nam.",
+    "bioSourceUrl": "https://nhanam.vn/tran-quang-duc",
+    "portrait": null,
+    "bookIntro": "Trần Quang Đức góp bài “Một bà hai ông” trong Nhã Tập I."
+  },
+  {
+    "id": "tran-thi-truong",
+    "name": "Trần Thị Trường",
+    "bio": "Trần Thị Trường viết văn và vẽ. Bà từng triển lãm tranh chân dung và tranh phong cảnh.",
+    "bioSourceUrl": "https://vietnam.vnanet.vn/vietnamese/tin-tuc/hien-tuong-trien-lam-cua-nha-van-hoa-sy-tran-thi-truong-275172.html",
+    "portrait": null,
+    "bookIntro": "Trần Thị Trường góp bài “Nhớ Nguyễn Lương Ngọc” trong Nhã Tập I."
+  },
+  {
+    "id": "trung-trung-dinh",
+    "name": "Trung Trung Đỉnh",
+    "bio": "Trung Trung Đỉnh là nhà văn quê Hải Phòng, tác giả tiểu thuyết Lạc rừng.",
+    "bioSourceUrl": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-2-giai-thuong-nha-nuoc/nha-van-trung-trung-dinh/",
+    "portrait": null,
+    "bookIntro": "Trung Trung Đỉnh góp bài “Hữu Thỉnh, Hữu Thỉnh và Hữu Thỉnh” trong Nhã Tập I."
+  },
+  {
+    "id": "uc-dat-phu",
+    "name": "Úc Đạt Phu",
+    "bio": "Úc Đạt Phu (Yu Dafu) là nhà văn Trung Quốc, nổi tiếng với truyện ngắn từ thập niên 1920. Ông là một trong những người sáng lập Sáng Tạo Xã.",
+    "bioSourceUrl": "https://www.ezhejiang.gov.cn/2016-08/03/c_557941.htm",
+    "portrait": null,
+    "bookIntro": "Úc Đạt Phu góp bài “Thủy triều xuân” trong Nhã Tập I."
+  },
+  {
+    "id": "uong-trieu",
+    "name": "Uông Triều",
+    "bio": "Uông Triều viết truyện ngắn, tiểu thuyết và tản văn.",
+    "bioSourceUrl": "https://www.nxbtre.com.vn/tac-gia/uong-trieu-5339.html",
+    "portrait": null,
+    "bookIntro": "Uông Triều góp bài “Ngày Tết có bát mắm ngon” trong Nhã Tập I."
+  },
+  {
+    "id": "uyen-thiem",
+    "name": "Uyên Thiểm",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Uyên Thiểm dịch “Châu chấu và dế chuông” trong Nhã Tập I."
+  },
+  {
+    "id": "virginia-woolf",
+    "name": "Virginia Woolf",
+    "bio": "Virginia Woolf là nhà văn thuộc nhóm Bloomsbury, tác giả của Mrs Dalloway, To the Lighthouse và tiểu luận A Room of One’s Own.",
+    "bioSourceUrl": "https://www.penguin.co.uk/authors/20144/virginia-woolf",
+    "portrait": {
+      "path": "/images/authors/virginia-woolf.webp",
+      "assetFile": "assets/authors/virginia-woolf.webp",
+      "credit": "George Charles Beresford",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Charles_Beresford_-_Virginia_Woolf_in_1902.jpg",
+      "changes": "Thu nhỏ và chuyển WebP."
+    },
+    "bookIntro": "Virginia Woolf góp bài “Nữ công tước và nhà kim hoàn” trong Nhã Tập I."
+  },
+  {
+    "id": "vu-mai-huong",
+    "name": "Vừ Mai Hương",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Vừ Mai Hương góp bài “Tết của người gái Mông” trong Nhã Tập I."
+  }
+]

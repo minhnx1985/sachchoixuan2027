@@ -1,0 +1,48 @@
+{
+  "locale": "vi-VN",
+  "title": "Sách chơi xuân",
+  "subtitle": "Đinh Mùi 2027",
+  "series": "雅集 Nhã Tập I",
+  "publisher": "Nhà xuất bản Hà Nội",
+  "brand": "Nhã Nam",
+  "heroImage": "/images/cover/cover-front.webp",
+  "canonicalUrl": null,
+  "bookSpecs": {
+    "widthCm": 17,
+    "heightCm": 25,
+    "colorPrinting": true,
+    "pageCountPublic": null
+  },
+  "preview": {
+    "state": "pending",
+    "pdfUrl": null,
+    "pdfPageCount": null
+  },
+  "editions": [
+    {
+      "id": "ban-thuong",
+      "label": "Bản thường",
+      "binding": "Bìa mềm",
+      "paper": "Giấy nhập khẩu",
+      "paperGsm": 80,
+      "numberedPrintRun": null,
+      "priceVnd": null,
+      "artworkPath": null,
+      "orderUrl": null,
+      "salesState": "pending"
+    },
+    {
+      "id": "ban-dac-biet",
+      "label": "Bản đặc biệt",
+      "binding": "Bìa cứng",
+      "edgeFinish": "Nhũ cạnh",
+      "paper": "Giấy nhập khẩu",
+      "paperGsm": 100,
+      "numberedPrintRun": 365,
+      "priceVnd": null,
+      "artworkPath": null,
+      "orderUrl": null,
+      "salesState": "pending"
+    }
+  ]
+}

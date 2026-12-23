@@ -1,0 +1,259 @@
+{
+  "andy-soloman": {
+    "source": "https://andysoloman.com/about/",
+    "image": "https://andysoloman.com/wp-content/uploads/2024/07/Andy-Self-Portrait-crop.jpg",
+    "label": "andysoloman.com",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "che-lan-vien": {
+    "source": "https://baotangvanhoc.vn/giai-thuong-ho-chi-minh/dot-1/nha-tho-che-lan-vien-1920-1989/",
+    "image": "https://baotangvanhoc.vn/wp-content/uploads/2021/09/Nha-tho-CHE-LAN-VIEN.jpg",
+    "label": "baotangvanhoc.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "chu-viet-ha": {
+    "source": "https://www.fujifilm-x.com/vi-vn/photographers/chu-vi-t-h/",
+    "image": "https://fujifilm-x.b-cdn.net/wp-content/uploads/2019/11/Chu-Viet-Ha-vietnam-selfportrait-1.jpg",
+    "label": "fujifilm-x.com",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "hien-trang": {
+    "source": "https://nhanam.vn/hien-trang",
+    "image": "https://bizweb.dktcdn.net/100/625/048/articles/hien-trang.jpg?v=1792030027807",
+    "label": "nhanam.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "ho-anh-thai": {
+    "source": "https://vanvn.vn/nha-van-ho-anh-thai/",
+    "image": "https://vanvn.vn/wp-content/uploads/2022/05/Ho-Anh-Thai.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "huynh-trong-khang": {
+    "source": "https://vanvn.vn/tac-gia-tre-huynh-trong-khang-o-tphcm/",
+    "image": "https://vanvn.vn/wp-content/uploads/2021/07/Huynh-Trong-Khang-vanvn-.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "le-hong-lam": {
+    "source": "https://dantri.com.vn/tac-gia/le-hong-lam-2801.htm",
+    "image": "https://cdnphoto.dantri.com.vn/Iywxxm4a4iJc4GdljbCp5qqdqWs=/zoom/256_256/2023/01/07/untitled-project-1-crop-1673079576614.jpeg",
+    "label": "dantri.com.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "mai-anh-tuan": {
+    "source": "https://congthuong.vn/nha-phe-binh-dien-anh-van-hoc-mai-anh-tuan-toi-khong-chap-nhan-nhung-dao-dien-xoang-xinh-232066.html",
+    "image": "https://cdn-i2.congthuong.vn/resize/12ELRSgBLXHqZf6snhTecw-d0CETDs2a0/stores/news_dataimages/2022/122022/23/20/thumbnail/nha-phe-inh20221223202745.jpg?rt=20221223202746",
+    "label": "congthuong.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-bao-sinh": {
+    "source": "https://vnexpress.net/tac-gia/nguyen-bao-sinh-1551.html",
+    "image": "https://i1-vnexpress.vnecdn.net/2021/12/09/26097347020718696596463496369622605639514605n3removebgpreviewpng-1639051106.png?w=100&h=100&q=100&dpr=2&fit=crop&s=RVPdWQpBdqsAY9YbMgzn-g",
+    "label": "vnexpress.net",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-hoang-dieu-thuy": {
+    "source": "https://nhanam.vn/nguyen-hoang-dieu-thuy",
+    "image": "https://bizweb.dktcdn.net/100/625/048/articles/unnamed-1.jpg?v=1792030441883",
+    "label": "nhanam.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-huy-thiep": {
+    "source": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-5-giai-thuong-nha-nuoc/nha-van-nguyen-huy-thiep-1950-2021/",
+    "image": "https://baotangvanhoc.vn/wp-content/uploads/2025/03/849766.jpg",
+    "label": "baotangvanhoc.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-ngoc-thuan": {
+    "source": "https://www.nxbtre.com.vn/tac-gia/nguyen-ngoc-thuan-3530.html",
+    "image": "https://www.nxbtre.com.vn/Images/Writer/nxbtre_thumb_25442016_114410.jpg",
+    "label": "nxbtre.com.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-thi-hau": {
+    "source": "https://vanvn.vn/tien-si-khao-co-nguyen-thi-hau-sai-gon-voi-toi-la-nguoi-thuong/",
+    "image": "https://vanvn.vn/wp-content/uploads/2021/08/Nguyen-Thi-Hau-vanvn.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-thi-thu-hue": {
+    "source": "https://vanvn.vn/nha-van-nguyen-thi-thu-hue-tieu-su-van-hoc/",
+    "image": "https://vanvn.vn/wp-content/uploads/2025/07/nguyen-thi-thu-hue-725.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-truong-quy": {
+    "source": "https://nhanam.vn/nguyen-truong-quy",
+    "image": "https://bizweb.dktcdn.net/100/625/048/articles/512b7507-10c4-4e1b-b1ac-df180f44685a.jpg?v=1792030384213",
+    "label": "nhanam.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-vinh-tien": {
+    "source": "https://www.vannghedanang.org.vn/tho-nguyen-vinh-tien-8828.html",
+    "image": "https://www.vannghedanang.org.vn/app/upload/post/2021-06-01/bai-tap-chi-8828.jpeg",
+    "label": "vannghedanang.org.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "pham-trung-tuyen": {
+    "source": "https://nhanam.vn/pham-trung-tuyen",
+    "image": "https://bizweb.dktcdn.net/100/625/048/articles/a-nh-chu-p-ma-n-hi-nh-2023-10-13-lu-c-14-24-21.png?v=1792030278003",
+    "label": "nhanam.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "tran-dan": {
+    "source": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-2-giai-thuong-nha-nuoc/tran-dan-1926-1997/",
+    "image": "https://baotangvanhoc.vn/wp-content/uploads/2022/09/Tran-dan.jpg",
+    "label": "baotangvanhoc.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "tran-quang-duc": {
+    "source": "https://nhanam.vn/tran-quang-duc",
+    "image": "https://bizweb.dktcdn.net/100/625/048/articles/tran-quang-duc-nguoi-tim-ve-ngan-nam-ao-mu-0.jpg?v=1792030450463",
+    "label": "nhanam.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "trung-trung-dinh": {
+    "source": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-2-giai-thuong-nha-nuoc/nha-van-trung-trung-dinh/",
+    "image": "https://baotangvanhoc.vn/wp-content/uploads/2022/09/Trung-Trung-Dinh.jpg",
+    "label": "baotangvanhoc.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "uc-dat-phu": {
+    "source": "https://commons.wikimedia.org/wiki/File:Yudafu.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Yudafu.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original",
+    "label": "commons.wikimedia.org",
+    "status": "Xem hồ sơ giấy phép Commons",
+    "kind": "Nguồn ảnh"
+  },
+  "d-h-lawrence": {
+    "source": "https://commons.wikimedia.org/wiki/File%3AD.H.Lawrence_1912.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/D.H.Lawrence_1912.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original",
+    "label": "commons.wikimedia.org",
+    "status": "Xem hồ sơ giấy phép Commons",
+    "kind": "Nguồn ảnh"
+  },
+  "do-phan": {
+    "source": "https://nongnghiepmoitruong.vn/vong-am-sac-mau-cua-mot-hoa-si-ha-noi-d777865.html",
+    "image": "https://i.ex-cdn.com/nongnghiepmoitruong.vn/files/content/2025/10/09/chan-dung-do-phan-170000_229-182111.jpg",
+    "label": "nongnghiepmoitruong.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "linhrab": {
+    "source": "https://thethaovanhoa.vn/huong-toi-le-trao-giai-de-men-2024-hoa-si-linhrab-va-cuoc-phieu-luu-trong-the-gioi-truyen-tranh-20240513062952123.htm",
+    "image": "https://thethaovanhoa.mediacdn.vn/thumb_w/860/372676912336973824/2024/5/12/linhrab-17155558905071042584946.jpg",
+    "label": "thethaovanhoa.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-khac-ngan-vi": {
+    "source": "https://tuoitre.vn/nguyen-khac-ngan-vi-va-hanh-trinh-giao-luu-cung-doc-gia-o-trung-quoc-100260827130406358.htm",
+    "image": "https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2026/8/27/nguyen-khac-ngan-vi-17878100596891351726457.jpg",
+    "label": "tuoitre.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nguyen-manh-tien": {
+    "source": "https://vienvanhoc.vass.gov.vn/phong-ly-luan-van-hoc/nguyen-manh-tien-507704",
+    "image": "https://storage-vnportal.vnpt.vn/vass/vienvanhoc/anh tien.jpg",
+    "label": "vienvanhoc.vass.gov.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "le-khai-viet": {
+    "source": "https://theoffingmag.com/contributor/le-khai-viet/",
+    "image": "https://theoffing.wpenginepowered.com/wp-content/uploads/2025/04/Le-Khai-Viet.jpeg",
+    "label": "theoffingmag.com",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "uong-trieu": {
+    "source": "https://vanvn.vn/nha-van-uong-trieu-van-hoc-can-gan-gui-va-thiet-thuc/",
+    "image": "https://vanvn.vn/wp-content/uploads/2021/03/Uong-Trieu-vanvn-1.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "pham-cong-luan": {
+    "source": "https://phunuvietnam.vn/pham-cong-luan-thu-thi-ke-chuyen-doi-cua-sai-gon-pho-20250410172249467.htm",
+    "image": "https://phunuvietnam.mediacdn.vn/thumb_w/700/179072216278405120/2025/4/10/edit-5-1-17442802939322037809567.jpeg",
+    "label": "phunuvietnam.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "nhuoc-lac": {
+    "source": "https://www.elledecoration.vn/decorating/inspiration/ed-inspired-nha-tho-nhuoc-lac",
+    "image": "https://cdn.elledecoration.vn/7ufvBsOJQgmWnBQSIcVGb_d-4SDDT3fmQ6amXi-kPkQ/rs:fit:1280:0/quality:82/2021/12/NhuocLac6.jpg@webp",
+    "label": "elledecoration.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "phan-thi-vang-anh": {
+    "source": "https://nongnghiepmoitruong.vn/tri-thuc-nong-dan/phan-thi-vang-anh-ke-chuyen-cuoc-doi-lam-noi-tro-treu-d420602.html",
+    "image": "https://i.ex-cdn.com/nongnghiepmoitruong.vn/files/content/2025/02/11/phan-thi-vang-anh-075354_491-083103.jpeg",
+    "label": "nongnghiepmoitruong.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Tranh chân dung"
+  },
+  "tran-thi-truong": {
+    "source": "https://vanvn.vn/ban-toi-nha-van-tran-thi-truong/",
+    "image": "https://vanvn.vn/wp-content/uploads/2024/11/Tran-Thi-Truong-vanvn.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "do-bich-thuy": {
+    "source": "https://vanvn.vn/dep-toi-lui-tan-tan-van-cua-do-bich-thuy/",
+    "image": "https://vanvn.vn/wp-content/uploads/2021/03/Do-Bich-Thuy-TAQuoc1.jpg",
+    "label": "vanvn.vn",
+    "status": "Chờ xác nhận quyền",
+    "kind": "Nguồn ảnh"
+  },
+  "le-bich": {
+    "label": "Bí kíp sống khỏe, tr. 370",
+    "source": "#bi-kip-song-khoe",
+    "image": "Sach choi Xuan_highlighted.pdf, p. 370",
+    "kind": "Hình đại diện trong sách",
+    "status": "Tư liệu bản thảo"
+  },
+  "nguyen-manh-hung": {
+    "label": "Trường Cao đẳng Thương mại và Du lịch Hà Nội",
+    "source": "https://hcct.edu.vn/chef-hungazit-nguyen-manh-hung-cuu-sinh-vien-nganh-che-bien-mon-an-cua-hcct/",
+    "image": "https://hcct.edu.vn/wp-content/uploads/2024/02/3....jpg",
+    "kind": "Nguồn ảnh",
+    "status": "Chờ xác nhận quyền"
+  },
+  "linh-vu": {
+    "source": "",
+    "label": "Tư liệu do biên tập cung cấp"
+  },
+  "nguyen-tung-lam": {
+    "source": "",
+    "label": "Tư liệu do biên tập cung cấp"
+  },
+  "uyen-thiem": {
+    "source": "",
+    "label": "Tư liệu do biên tập cung cấp"
+  }
+}

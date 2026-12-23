@@ -1,0 +1,104 @@
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const tmp = fs.mkdtempSync(require('node:os').tmpdir()+'/nha-tap-');
+require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try {
+ for(const width of [360,390,768,1440]){
+  const errors=[];
+  const ctx=await browser.newContext({viewport:{width,height:width>800?960:844},hasTouch:width<641});
+  const p=await ctx.newPage();
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('console',m=>{if(m.type()==='error') errors.push(m.text())});
+  await p.goto('http://127.0.0.1:4173/');
+  assert.equal(await p.locator('h1').textContent(),'Sách chơi xuân');
+  assert.ok(await p.locator('figure img').evaluate(e=>e.naturalWidth>0));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.screenshot({path:'evidence/'+width+'.png'});
+  const manuscripts = await p.locator('.features article:nth-child(2) a').evaluateAll(
+    links => links.map(link => link.getBoundingClientRect().toJSON()));
+  assert.ok(manuscripts.every(link => link.height >= 44));
+  assert.ok(manuscripts[0].bottom <= manuscripts[1].top);
+  if(width < 641) {
+    const button = await p.locator('.hero .cta').boundingBox();
+    const cover = await p.locator('figure').boundingBox();
+    assert.ok(button.y + button.height <= cover.y && button.y + button.height <= 844);
+    console.log('CTA', width, Math.round(button.y), await p.locator('figure img').evaluate(img=>img.currentSrc));
+  }
+  assert.equal(await p.locator('.entry-intro').count(),49);
+  assert.equal(await p.locator('.section-intro').count(),9);
+  await p.locator('.contents nav a[href="#g-tho"]').click();
+  await p.waitForFunction(()=>Math.abs(document.querySelector('#g-tho').getBoundingClientRect().top-24)<3);
+  for (const [alias, name] of [['Luong Viet Dung','Uyên Thiểm'],['Vu Hoang Linh','Linh Vũ'],['Tung Nam','Nguyễn Tùng Lâm']]) {
+    await p.locator('input').fill(alias);
+    const card=p.locator('.person:visible');
+    assert.equal(await card.last().locator('span').last().textContent(),name);
+    await card.click();
+    await p.locator('.profile img').evaluate(e=>e.decode());
+    await p.mouse.click(2,2);
+    assert.equal(await p.locator('dialog[open]').count(),0);
+  }
+  await p.locator('input').fill('');
+  const refs=await p.locator('.features a').evaluateAll(es=>es.map(e=>e.hash));
+  for(const ref of refs){await p.locator('.features a[href="'+ref+'"]').click();assert.equal(new URL(p.url()).hash,ref);assert.ok(await p.locator(ref).isVisible())}
+  assert.equal(refs.length,3);
+  await p.locator('.features button').click();
+  assert.equal(await p.locator('.profile .work').count(),4);
+  await p.keyboard.press('Escape');
+  assert.ok(await p.locator('.features button').evaluate(e=>e===document.activeElement));
+  assert.equal(await p.locator('.row').count(),49);
+  assert.equal(await p.locator('.contents section').count(),9);
+  assert.equal((await p.locator('.row>span').allTextContents()).filter(Boolean).length,47);
+  assert.equal(await p.locator('#tet-cua-nguoi-gai-mong button').count(),2);
+  assert.equal(await p.locator('.person').count(),51);
+  for(const [pid,n] of [['hien-trang',4],['le-bich',2],['anh-tram',1]]){
+   const card=p.locator('.person[data-person="'+pid+'"]');
+   if(width<641)await card.tap();else await card.click();
+   assert.equal(await p.locator('.work').count(),n);
+   if(pid==='hien-trang')assert.equal(await p.locator('.work small').filter({hasText:/^Dịch/}).count(),3);
+   if(pid==='anh-tram')assert.match(await p.locator('.profile p').first().innerText(),/thực hiện/);
+   await p.keyboard.press('Shift+Tab');
+   assert.ok(await p.locator('dialog').evaluate(d=>d.contains(document.activeElement)));
+   const a=p.locator('.work a').first(),dest=await a.getAttribute('href');
+   await a.click();assert.ok(await p.locator(dest).evaluate(e=>document.activeElement===e));
+  }
+  for(const id of ['phao-xuan','xuan-ha-noi']){
+   assert.equal(await p.locator('#'+id+'>span').textContent(),'');
+   await p.locator('#'+id+' button').first().click();
+   assert.ok(await p.locator('dialog').isVisible());
+   await p.locator('.close').click();
+  }
+  const card=p.locator('.person[data-person="anne-carson"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.locator('img').evaluate(img=>img.src='data:image/webp;base64,AA==');
+  await p.waitForFunction(()=>document.querySelector('.person[data-person="anne-carson"] img').hidden);
+  assert.ok(await card.locator('.avatar').isVisible());
+  await p.locator('input').fill('che lan vien');
+  assert.equal(await p.locator('.person:visible').count(),1);
+  await p.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await p.locator('.person:visible .avatar').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
+  assert.equal(await p.locator('#doc-thu a,#an-ban a').count(),0);
+  assert.match(await p.locator('#an-ban').innerText(),/365 bản đánh số/);
+  for(const mode of ['ready','missing']){
+   await p.route('**/fixture-'+mode,r=>r.fulfill({path:path.join(tmp,mode,'index.html'),contentType:'text/html'}));
+   await p.goto('http://127.0.0.1:4173/fixture-'+mode);
+   if(mode==='ready'){
+    assert.equal(await p.locator('#loi-ngo a').getAttribute('href'),'/samples/test.pdf#page=1');
+    assert.equal(await p.locator('#loi-ngo>span').textContent(),'4');
+    assert.equal(await p.locator('#doc-thu a').getAttribute('target'),'_blank');
+    assert.deepEqual(await p.locator('#an-ban a').allTextContents(),['Mua bản thường','Đặt trước bản đặc biệt']);
+    assert.match(await p.locator('#an-ban').innerText(),/123.000 ₫/);
+   }else{
+    assert.match(await p.locator('#doc-thu').innerText(),/Tạm thời chưa mở/);
+    assert.match(await p.locator('#an-ban').innerText(),/Đã hết lượt đặt/);
+    assert.equal(await p.locator('#an-ban a,#doc-thu a').count(),0);
+   }
+  }
+  assert.deepEqual(errors,[]);
+  await ctx.close();console.log(width+' PASS');
+ }
+ }finally{await browser.close();fs.rmSync(tmp,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});
