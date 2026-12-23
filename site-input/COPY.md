@@ -34,8 +34,6 @@ Trong sách có một cái Tết của người gái Mông, một Sài Gòn nh�
 
 Khi nghe tin Anne Carson được trao giải Nobel Văn chương 2026, chúng tôi ao ước Tết này có được một bài thơ của bà. Vậy mà vừa kịp. Khúc tango thứ hai mươi chín, cũng là khúc cuối trong tập *Vẻ đẹp của người chồng*, có mặt trong Nhã Tập I qua bản dịch của Hiền Trang.
 
-Liên kết · Xem bài thơ trong mục lục → bài XXIX.
-
 ### Hai bản thảo tìm lại được
 
 Dưới mấy dòng về hai vợ chồng anh thợ mỏ đi về trong “đêm xuân màu than”, Trần Dần đề năm 1965. Bản thảo *Một ngày ở Cẩm Phả* thất lạc suốt sáu mươi năm, nay mới tìm lại được. Cũng trong tập sách này có *Trên cánh đồng vàng*, một truyện ngắn Nguyễn Huy Thiệp viết từ thuở mới cầm bút. Bản thảo mới được tìm thấy và truyện chưa từng công bố.
@@ -45,8 +43,6 @@ Liên kết riêng · Một ngày ở Cẩm Phả · Trên cánh đồng vàng.
 ### Bốn bài thơ từ di cảo Chế Lan Viên
 
 Gần cuối Nhã Tập, bạn sẽ lại gặp hoa lê. Người đem cành hoa đến là Chế Lan Viên, trong bài *Mở và khép*. Bài thơ ấy cùng *Tôi viết cho người...*, *Lãnh đạm* và *Ngày trống không* là bốn bài thơ từ di cảo của ông được giới thiệu trong Nhã Tập I.
-
-Liên kết · Xem bốn bài thơ → mở hồ sơ Chế Lan Viên để thấy đủ bốn mục.
 
 ## Mục lục
 

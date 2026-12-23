@@ -94,14 +94,14 @@ def build(pack, out):
         folio = f'<span class="folio">tr. {entry["printPage"]}</span>' if entry['printPage'] else ''
         manuscript_links.append(f'<a href="#{eid}">{escape(entry["title"])}{folio}</a>')
     actions = [
-        link('#xxix-dau-do-day', 'Xem bài thơ trong mục lục'),
+        '',
         ''.join(manuscript_links),
-        person('che-lan-vien', 'Xem bốn bài thơ'),
+        '',
     ]
     features = []
-    for i, action in zip((0, 3, 6), actions):
+    for i, action in zip((i for i, block in enumerate(featured) if block.startswith('### ')), actions):
         features.append('<article><h3>'+featured[i][4:]+'</h3>'+para(featured[i+1])+
-                        '<div class="feature-links">'+action+'</div></article>')
+                        ('<div class="feature-links">'+action+'</div>' if action else '')+'</article>')
     features = ''.join(features)
     groups = []
     for group in toc:
