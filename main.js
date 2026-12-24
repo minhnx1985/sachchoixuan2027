@@ -103,3 +103,63 @@ const chapterObserver = new IntersectionObserver(entries => {
   }
 }, {rootMargin:'0px 0px -65% 0px'});
 for (const id of chapterLinks.keys()) chapterObserver.observe(document.getElementById(id));
+
+
+// Inline page-by-page reading sample; PDF links remain working without JavaScript.
+const reader = document.querySelector('.reader');
+if (reader) {
+  const select = reader.querySelector('#reader-select');
+  const prev = reader.querySelector('[data-reader-prev]');
+  const next = reader.querySelector('[data-reader-next]');
+  const zoom = reader.querySelector('[data-reader-zoom]');
+  const img = reader.querySelector('#reader-image');
+  const stage = reader.querySelector('.reader-stage');
+  const status = reader.querySelector('#reader-status');
+  const announcement = reader.querySelector('#reader-announcement');
+  const chapters = [...document.querySelectorAll('.reader-chapters [data-reader-page]')];
+  const total = select.options.length;
+  let current = 1;
+  function showPage(page) {
+    page = Math.max(1,Math.min(total,Number(page)||1));
+    current = page;
+    select.value = String(page);
+    const option = select.selectedOptions[0];
+    img.src = option.dataset.src;
+    img.alt = 'Trang '+page+' của bản đọc thử: '+option.dataset.label;
+    status.textContent = option.dataset.label;
+    announcement.textContent = 'Trang '+page+' / '+total+' · '+option.dataset.label;
+    prev.disabled = page === 1;
+    next.disabled = page === total;
+    stage.scrollLeft = 0;
+    const chapter = [...chapters].reverse().find(a => Number(a.dataset.readerPage) <= page);
+    chapters.forEach(a=>a===chapter?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  }
+  function movePage(page) {
+    showPage(page);
+    if (reader.getBoundingClientRect().top < 0) reader.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  prev.addEventListener('click',()=>movePage(current-1));
+  next.addEventListener('click',()=>movePage(current+1));
+  select.addEventListener('change',()=>movePage(select.value));
+  zoom.addEventListener('click',()=>{
+    const active=stage.classList.toggle('is-zoomed');
+    zoom.setAttribute('aria-pressed',String(active));
+    zoom.textContent=active?'Thu nhỏ':'Phóng to';
+    stage.scrollLeft=0;
+  });
+  document.addEventListener('click',event=>{
+    const anchor=event.target.closest('a[data-reader-page]');
+    if(!anchor||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    showPage(anchor.dataset.readerPage);
+    if(location.hash!=='#doc-thu')history.pushState(null,'','#doc-thu');
+    reader.focus({preventScroll:true});
+    reader.scrollIntoView({behavior:motionAllowed.matches?'smooth':'instant',block:'start'});
+  });
+  reader.addEventListener('keydown',event=>{
+    if(event.target.closest('select,button,a'))return;
+    if(event.key==='ArrowLeft'){event.preventDefault();movePage(current-1)}
+    if(event.key==='ArrowRight'){event.preventDefault();movePage(current+1)}
+  });
+  showPage(1);
+}

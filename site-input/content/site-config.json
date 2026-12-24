@@ -18,7 +18,70 @@
   "preview": {
     "state": "ready",
     "pdfUrl": "/samples/sach-choi-xuan-2027-doc-thu.pdf",
-    "pdfPageCount": 10
+    "pdfPageCount": 10,
+    "pdfSha256": "6ded817fb5e3cc121ae117a9ac882398e3f926049e8fb548b49f2a0d1974f8cc",
+    "readerPages": [
+      {
+        "image": "/samples/reader/page-1.webp",
+        "label": "Lời ngỏ",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-2.webp",
+        "label": "Lời ngỏ",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-3.webp",
+        "label": "Một bà hai ông",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-4.webp",
+        "label": "Một bà hai ông",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-5.webp",
+        "label": "Thủy triều xuân",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-6.webp",
+        "label": "Thủy triều xuân",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-7.webp",
+        "label": "Một ngày ở Cẩm Phả",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-8.webp",
+        "label": "Một ngày ở Cẩm Phả",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-9.webp",
+        "label": "Mục lục",
+        "width": 1400,
+        "height": 2058
+      },
+      {
+        "image": "/samples/reader/page-10.webp",
+        "label": "Mục lục",
+        "width": 1400,
+        "height": 2058
+      }
+    ]
   },
   "editions": [
     {
