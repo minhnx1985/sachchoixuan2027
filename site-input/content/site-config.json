@@ -12,7 +12,7 @@
     "heightCm": 25,
     "colorPrinting": true,
     "pageCountPublic": 384,
-    "binding": "Bìa mềm",
+    "binding": "Bìa mềm và bìa cứng",
     "isbn": "978-632-07-2756-8"
   },
   "preview": {
@@ -36,15 +36,16 @@
     {
       "id": "ban-dac-biet",
       "label": "Bản đặc biệt",
-      "binding": "Bìa cứng",
-      "edgeFinish": "Nhũ cạnh",
-      "paper": "Giấy nhập khẩu",
+      "binding": "Bìa cứng carton nhập ngoại",
+      "edgeFinish": "Bụng sách mạ nhũ vàng",
+      "paper": "Giấy mỹ thuật",
       "paperGsm": 100,
       "numberedPrintRun": 365,
       "priceVnd": 750000,
       "artworkPath": null,
       "orderUrl": null,
-      "salesState": "pending"
+      "salesState": "pending",
+      "seal": "Đóng triện Nhã Nam"
     }
   ]
 }

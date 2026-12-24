@@ -352,6 +352,10 @@
           {
             "personId": "anh-tram",
             "role": "interviewer"
+          },
+          {
+            "personId": "ngo-hai-son",
+            "role": "interviewee"
           }
         ],
         "previewPage": null
@@ -572,7 +576,7 @@
       {
         "id": "phao-xuan",
         "title": "Pháo Xuân",
-        "printPage": null,
+        "printPage": 342,
         "credits": [
           {
             "personId": "andy-soloman",
@@ -584,7 +588,7 @@
       {
         "id": "xuan-ha-noi",
         "title": "Xuân Hà Nội",
-        "printPage": null,
+        "printPage": 350,
         "credits": [
           {
             "personId": "chu-viet-ha",

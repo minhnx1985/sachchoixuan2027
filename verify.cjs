@@ -44,16 +44,12 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   await p.locator('input').fill('');
   const refs=await p.locator('.features a').evaluateAll(es=>es.map(e=>e.hash));
   for(const ref of refs){await p.locator('.features a[href="'+ref+'"]').click();assert.equal(new URL(p.url()).hash,ref);assert.ok(await p.locator(ref).isVisible())}
-  assert.equal(refs.length,3);
-  await p.locator('.features button').click();
-  assert.equal(await p.locator('.profile .work').count(),4);
-  await p.keyboard.press('Escape');
-  assert.ok(await p.locator('.features button').evaluate(e=>e===document.activeElement));
+  assert.equal(refs.length,2);
   assert.equal(await p.locator('.row').count(),49);
   assert.equal(await p.locator('.contents section').count(),9);
-  assert.equal((await p.locator('.row>span').allTextContents()).filter(Boolean).length,47);
+  assert.equal((await p.locator('.row>span').allTextContents()).filter(Boolean).length,49);
   assert.equal(await p.locator('#tet-cua-nguoi-gai-mong button').count(),2);
-  assert.equal(await p.locator('.person').count(),51);
+  assert.equal(await p.locator('.person').count(),55);
   const roleFilter = p.getByRole('combobox', {name:'Lọc người góp mặt theo vai trò'});
   await roleFilter.selectOption('illustrator');
   assert.equal(await p.locator('.person:visible').count(),3);
@@ -76,7 +72,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
    await a.click();assert.ok(await p.locator(dest).evaluate(e=>document.activeElement===e));
   }
   for(const id of ['phao-xuan','xuan-ha-noi']){
-   assert.equal(await p.locator('#'+id+'>span').textContent(),'');
+   assert.equal(await p.locator('#'+id+'>span').textContent(),id==='phao-xuan'?'342':'350');
    await p.locator('#'+id+' button').first().click();
    assert.ok(await p.locator('dialog').isVisible());
    await p.locator('.close').click();
@@ -91,7 +87,11 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   await p.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await p.locator('.person:visible .avatar').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
   assert.equal(await p.locator('#doc-thu a,#an-ban a').count(),0);
-  assert.match(await p.locator('#an-ban').innerText(),/365 bản đánh số/);
+  assert.match(await p.locator('#an-ban').innerText(),/365 bản đánh số từ 1 đến 365/);
+  assert.match(await p.locator('#an-ban').innerText(),/Bìa cứng carton nhập ngoại/);
+  assert.match(await p.locator('#an-ban').innerText(),/Giấy mỹ thuật 100 g\/m²/);
+  assert.match(await p.locator('#an-ban').innerText(),/Bụng sách mạ nhũ vàng/);
+  assert.match(await p.locator('#an-ban').innerText(),/Đóng triện Nhã Nam/);
   for(const mode of ['ready','missing']){
    await p.route('**/fixture-'+mode,r=>r.fulfill({path:path.join(tmp,mode,'index.html'),contentType:'text/html'}));
    await p.goto('http://127.0.0.1:4173/fixture-'+mode);

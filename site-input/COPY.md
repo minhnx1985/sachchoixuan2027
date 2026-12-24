@@ -36,7 +36,7 @@ Khi nghe tin Anne Carson được trao giải Nobel Văn chương 2026, chúng t
 
 ### Hai bản thảo tìm lại được
 
-Dưới mấy dòng về hai vợ chồng anh thợ mỏ đi về trong “đêm xuân màu than”, Trần Dần đề năm 1965. Bản thảo *Một ngày ở Cẩm Phả* thất lạc suốt sáu mươi năm, nay mới tìm lại được. Cũng trong tập sách này có *Trên cánh đồng vàng*, một truyện ngắn Nguyễn Huy Thiệp viết từ thuở mới cầm bút. Bản thảo mới được tìm thấy và truyện chưa từng công bố.
+Dưới mấy dòng về hai vợ chồng anh thợ mỏ đi về trong “đêm xuân màu than”, Trần Dần đề năm 1965. Bản thảo *Một ngày ở Cẩm Phả* đề năm 1965, bấy lâu tưởng đã thất lạc, nay mới tìm lại được. Cũng trong tập sách này có *Trên cánh đồng vàng*, một truyện ngắn Nguyễn Huy Thiệp viết từ thuở mới cầm bút. Bản thảo mới được tìm thấy và truyện chưa từng được in.
 
 Liên kết riêng · Một ngày ở Cẩm Phả · Trên cánh đồng vàng.
 
@@ -87,7 +87,7 @@ Thông tin chung lấy từ cấu hình sản xuất: tên sách, kích thước
 Bìa mềm, in trên giấy nhập khẩu 80 g/m².
 
 **Bản đặc biệt**  
-Bìa cứng, nhũ cạnh, in trên giấy nhập khẩu 100 g/m². 365 bản đánh số.
+Bìa cứng carton nhập ngoại, ruột in giấy mỹ thuật 100 g/m², bụng sách mạ nhũ vàng, đóng triện Nhã Nam. 365 bản đánh số từ 1 đến 365.
 
 Trước khi có link bán · Thông tin đặt sách sẽ được cập nhật tại đây.  
 Khi mở đặt trước · Đặt trước bản thường · Đặt trước bản đặc biệt  

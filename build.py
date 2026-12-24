@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 PACK = ROOT/'site-input'
 EMPTY = ''
-ROLES = {'author': 'Tác giả', 'translator': 'Dịch', 'interviewer': 'Thực hiện'}
+ROLES = {'author': 'Tác giả', 'translator': 'Dịch', 'interviewer': 'Thực hiện', 'interviewee': 'Nhân vật được phỏng vấn'}
 
 
 def build(pack, out):
@@ -79,8 +79,10 @@ def build(pack, out):
         details = [('Hình thức', ed['binding']), ('Giấy in', f"{ed['paper']} {ed['paperGsm']} g/m²")]
         if ed.get('edgeFinish'):
             details.append(('Hoàn thiện', ed['edgeFinish']))
+        if ed.get('seal'):
+            details.append(('Dấu triện', ed['seal']))
         details_html = '<dl class="edition-specs">' + ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k,v in details) + '</dl>'
-        limited = f'<p class="edition-limited">{ed["numberedPrintRun"]} bản đánh số</p>' if ed.get('numberedPrintRun') else ''
+        limited = f'<p class="edition-limited">{ed["numberedPrintRun"]} bản đánh số từ 1 đến {ed["numberedPrintRun"]}</p>' if ed.get('numberedPrintRun') else ''
         price_html = ('<p class="edition-price"><small>Giá bìa</small><strong>'+f'{price:,}'.replace(',','.')+' ₫</strong></p>') if price is not None else ''
         editions.append(f'<article class="edition edition--{escape(ed["id"])}"><div class="edition-art">'+edition_cover+'</div><div class="edition-body"><h3>'+escape(ed['label'])+'</h3>'+price_html+details_html+limited+action+'</div></article>')
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
@@ -113,7 +115,7 @@ def build(pack, out):
                 pid, role = c['personId'], c['role']
                 if pid:
                     roles[pid].add(role)
-                    credits.append(person(pid,names[pid]+{'author':'','translator':' dịch','interviewer':' thực hiện'}[role]))
+                    credits.append(person(pid,names[pid]+{'author':'','translator':' dịch','interviewer':' thực hiện','interviewee':' (nhân vật)'}[role]))
                     works[pid].append(link('#'+eid,title)+f'<small>{ROLES[role]} · {group["title"]}'+(f' · tr. {page}' if page else '')+'</small>')
                 else:
                     credits.append(escape(c['displayName']))
@@ -172,7 +174,7 @@ def build(pack, out):
 <section id="mo-sach" class="intro"><div class="opening-title"><h2>Mở sách đầu năm</h2><img class="sprig" loading="lazy" src="/art/flower.webp" width="345" height="366" alt=""></div><div>{''.join(map(para,blocks('Mở sách đầu năm')))}</div></section>
 <section class="rare"><h2>Những nội dung đặc biệt nhất trong tập sách này:</h2><div class="features">{features}</div></section>
 <section id="muc-luc"><h2>Mục lục</h2><div class="contents"><nav aria-label="Chuyên mục">{''.join(link('#g-'+g['id'],g['title']) for g in toc)}</nav><div>{''.join(groups)}</div></div></section>
-<section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="illustrator">Họa sĩ minh họa</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
+<section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="interviewee">Nhân vật được phỏng vấn</option><option value="illustrator">Họa sĩ minh họa</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
 <section id="doc-thu" class="intro"><h2>Đọc thử</h2><div><p>{sample}</p></div></section>
 <section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending else ''}</section></main>
 <footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><img class="publisher-logo" src="/brand/nxb-ha-noi.png" width="512" height="512" alt="Nhà xuất bản Hà Nội"><span>Nhã Nam * Nhà xuất bản Hà Nội</span></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
