@@ -6,7 +6,7 @@
   "publisher": "Nhà xuất bản Hà Nội",
   "brand": "Nhã Nam",
   "heroImage": "/images/cover/cover-front.webp",
-  "canonicalUrl": null,
+  "canonicalUrl": "https://sachchoixuan2027.vercel.app/",
   "bookSpecs": {
     "widthCm": 17,
     "heightCm": 25,
@@ -111,5 +111,10 @@
       "seal": "Đóng triện Nhã Nam",
       "note": "Dành cho người sưu tầm và bạn thích sách đẹp."
     }
-  ]
+  ],
+  "mockup": {
+    "assetFile": "assets/cover/mockup-ntx.jpg",
+    "alt": "Mockup Sách chơi xuân Đinh Mùi 2027, bìa sách và trang đôi minh họa cánh đồng vàng của truyện Nguyễn Huy Thiệp.",
+    "caption": "Bìa sách và trang mở đầu “Trên cánh đồng vàng” của Nguyễn Huy Thiệp (hình mô phỏng)."
+  }
 }

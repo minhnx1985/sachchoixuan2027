@@ -239,3 +239,11 @@ header .brand-logo {width:48px}
 .reader-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .reader:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 @media(min-width:900px){.reader-toolbar{grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:24px}.reader-nav{grid-template-columns:auto minmax(74px,104px) auto}.reader-tools{min-width:0}.reader-tools button{flex:none}#reader-status{font:normal 16px/1.4 Georgia,serif}}
+
+/* A single landscape photograph lets the illustrated inside spread breathe. */
+#mo-sach{row-gap:clamp(24px,4vw,42px)}
+.book-mockup{grid-column:1/-1;margin:0;width:100%;min-width:0}
+.book-mockup img{display:block;width:100%;height:auto}
+.book-mockup figcaption{font:italic 15px/1.5 Georgia,serif;color:#455645;margin:9px 0 0}
+.reading-intro h2{margin-bottom:24px}
+@media(max-width:640px){#mo-sach{row-gap:20px}.book-mockup figcaption{font-size:13px;line-height:1.45}.reading-intro h2{margin-bottom:18px}}

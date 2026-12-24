@@ -1,5 +1,5 @@
 """Build the public site from the editorial pack, using an explicit asset allowlist."""
-from PIL import Image
+from PIL import Image, ImageOps
 from editorial import ALIASES, PROFILE_NOTES, SECTIONS, SUMMARIES
 
 import json
@@ -52,6 +52,28 @@ def build(pack, out):
                 out / variant[1:], quality=86, method=5)
             cover_variants.append(f'{variant} {width}w')
     cover_variants.append(f'{cover_path} {cover_width}w')
+    mockup_html = ''
+    og_image = cover_path
+    og_width, og_height, og_type = cover_width, cover_height, 'image/webp'
+    og_alt = 'Bìa Sách chơi xuân Đinh Mùi 2027'
+    mockup = cfg.get('mockup') or {}
+    if mockup.get('assetFile') == 'assets/cover/mockup-ntx.jpg' and (pack/mockup['assetFile']).is_file():
+        with Image.open(pack/mockup['assetFile']) as raw:
+            original = raw.convert('RGB')
+            mw, mh = original.size
+            variants = []
+            for w in (640, 1024, 1536, 2048):
+                if w > mw:
+                    continue
+                path = f'/images/cover/mockup-ntx-{w}.webp'
+                original.resize((w,round(w*mh/mw)),Image.Resampling.LANCZOS).save(out/path[1:],quality=86,method=5)
+                variants.append(f'{path} {w}w')
+            og_image = '/images/cover/mockup-ntx-share.jpg'
+            og_width, og_height, og_type = 1200, 630, 'image/jpeg'
+            og_alt = mockup['alt']
+            ImageOps.fit(original,(og_width,og_height),Image.Resampling.LANCZOS).save(out/og_image[1:],quality=92,optimize=True)
+            default = variants[-1].split(' ')[0]
+            mockup_html = f'<figure class="book-mockup"><img src="{default}" srcset="{", ".join(variants)}" sizes="(max-width:640px) 100vw, min(90vw,1152px)" width="{mw}" height="{mh}" loading="lazy" decoding="async" alt="{escape(mockup["alt"],quote=True)}"><figcaption>{escape(mockup["caption"])}</figcaption></figure>'
     preview = cfg['preview']
     pdf = ''
     # Only a separately approved local excerpt can enter the public build.
@@ -177,6 +199,11 @@ def build(pack, out):
         extra = (p.get('extraCredit') or {}).get('label','')
         profiles.append(f'<template id="p-{pid}">{avatar}<h2 id="dialog-title">{name}</h2>'+para(bio)+(para(note) if note else '')+credit+'<h3>Trong Sách chơi xuân</h3>'+escape(extra)+''.join('<div class="work">'+w+'</div>' for w in works[pid])+(para('Có tên trong danh sách người góp mặt trên bìa Nhã Tập I.') if not works[pid] and not extra and 'trên bìa' not in bio else '')+'</template>')
     meta = [s.split(' · ',1)[1].strip() for s in blocks('Metadata')[0].splitlines()]
+    canonical = cfg.get('canonicalUrl') or ''
+    absolute_image = canonical.rstrip('/') + og_image if canonical else og_image
+    social = '<meta property="og:image" content="'+escape(absolute_image,quote=True)+'"><meta property="og:image:width" content="'+str(og_width)+'"><meta property="og:image:height" content="'+str(og_height)+'"><meta property="og:image:type" content="'+escape(og_type,quote=True)+'"><meta property="og:image:alt" content="'+escape(og_alt,quote=True)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+escape(absolute_image,quote=True)+'"><meta name="twitter:image:alt" content="'+escape(og_alt,quote=True)+'"><meta name="twitter:title" content="'+escape(meta[0],quote=True)+'"><meta name="twitter:description" content="'+escape(meta[1],quote=True)+'">'
+    if canonical:
+        social += '<meta property="og:url" content="'+escape(canonical,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'
     sample = pdf_link('Mở PDF đọc thử') if pdf else ('Bản đọc thử sẽ được bổ sung tại đây.' if preview['state']=='pending' else 'Tạm thời chưa mở được bản đọc thử. Vui lòng thử lại sau.')
     if reader_pages:
         first = reader_pages[0]
@@ -185,7 +212,7 @@ def build(pack, out):
         options = ''.join(f'<option value="{i}" data-src="{escape(page["image"],quote=True)}" data-label="{escape(page["label"],quote=True)}">{i} / {len(reader_pages)}</option>' for i,page in enumerate(reader_pages,1))
         reader_image = f'<img id="reader-image" src="{escape(first["image"])}" width="{first["width"]}" height="{first["height"]}" alt="Trang 1 của bản đọc thử: {escape(first["label"])}" loading="lazy" decoding="async">'
         original = link(pdf,'Mở PDF gốc','class="reader-original" target="_blank" rel="noopener"')
-        sample_section = f'<section id="doc-thu" class="reading-section" tabindex="-1"><div class="reading-intro"><h2>Đọc thử</h2><p>Mười trang trích từ Nhã Tập I. Chọn một bài hoặc lật từng trang sách.</p><nav class="reader-chapters" aria-label="Bài có trong PDF đọc thử">{jumps}</nav><p>{original}</p></div><div class="reader" aria-label="Trình đọc PDF" tabindex="0"><div class="reader-toolbar"><div class="reader-nav"><button type="button" data-reader-prev disabled>Trang trước</button><select id="reader-select" aria-label="Chọn trang đọc thử">{options}</select><button type="button" data-reader-next>Trang sau</button></div><div class="reader-tools"><span id="reader-status">{escape(first["label"])}</span><span class="reader-sr" id="reader-announcement" aria-live="polite">Trang 1 / {len(reader_pages)} · {escape(first["label"])}</span><button type="button" data-reader-zoom aria-pressed="false">Phóng to</button></div></div><div class="reader-stage">{reader_image}</div><noscript><p>Để chuyển trang, <a href="{escape(pdf)}">mở PDF gốc</a>.</p></noscript></div></section>'
+        sample_section = f'<section id="doc-thu" class="reading-section" tabindex="-1"><div class="reading-intro"><h2>Đọc thử</h2><nav class="reader-chapters" aria-label="Bài có trong PDF đọc thử">{jumps}</nav><p>{original}</p></div><div class="reader" aria-label="Trình đọc PDF" tabindex="0"><div class="reader-toolbar"><div class="reader-nav"><button type="button" data-reader-prev disabled>Trang trước</button><select id="reader-select" aria-label="Chọn trang đọc thử">{options}</select><button type="button" data-reader-next>Trang sau</button></div><div class="reader-tools"><span id="reader-status">{escape(first["label"])}</span><span class="reader-sr" id="reader-announcement" aria-live="polite">Trang 1 / {len(reader_pages)} · {escape(first["label"])}</span><button type="button" data-reader-zoom aria-pressed="false">Phóng to</button></div></div><div class="reader-stage">{reader_image}</div><noscript><p>Để chuyển trang, <a href="{escape(pdf)}">mở PDF gốc</a>.</p></noscript></div></section>'
     else:
         sample_section = f'<section id="doc-thu" class="intro"><h2>Đọc thử</h2><div><p>{sample}</p></div></section>'
     specs = cfg['bookSpecs']
@@ -198,10 +225,10 @@ def build(pack, out):
         ('Mã ISBN', specs['isbn']),
     ]
     book_info = '<div class="book-info"><h3>Thông tin ấn phẩm</h3><dl>' + ''.join('<div><dt>'+escape(k)+':</dt><dd>'+escape(v)+'</dd></div>' for k,v in fields) + '</dl><p>Sách do '+escape(cfg['brand'])+' và '+escape(cfg['publisher'])+' liên kết ấn hành.</p></div>'
-    html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{meta[0]}</title><meta name="description" content="{meta[1]}"><meta property="og:title" content="{meta[0]}"><meta property="og:description" content="{meta[1]}"><meta property="og:type" content="website"><meta property="og:image" content="/images/cover/cover-front.webp"><link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="stylesheet" href="/style.css"><script defer src="/main.js"></script></head><body>
+    html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{meta[0]}</title><meta name="description" content="{meta[1]}"><meta property="og:title" content="{meta[0]}"><meta property="og:description" content="{meta[1]}"><meta property="og:type" content="website">{social}<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="stylesheet" href="/style.css"><script defer src="/main.js"></script></head><body>
 <a class="skip" href="#main">Đến nội dung chính</a><header><a class="brand-link" href="#main"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"></a><nav>{nav}{purchase}</nav></header><main id="main">
 <section class="hero"><div><div class="series"><span lang="zh">雅集</span> NHÃ TẬP I</div><h1>Sách chơi <span>xuân</span></h1><div class="year">Đinh Mùi 2027</div><h2>{hero[1].strip('*')}</h2>{para(hero[2])}{hero_actions}</div><figure><img src="{cover_path}" width="{cover_width}" height="{cover_height}" srcset="{', '.join(cover_variants)}" sizes="(max-width:640px) 280px, (max-width:780px) 36vw, min(35vw, 442px)" fetchpriority="high" alt="{hero[-1].split(' · ')[1]}"></figure></section>
-<section id="mo-sach" class="intro"><div class="opening-title"><h2>Mở sách đầu năm</h2><img class="sprig" loading="lazy" src="/art/flower.webp" width="345" height="366" alt=""></div><div>{''.join(map(para,blocks('Mở sách đầu năm')))}</div></section>
+<section id="mo-sach" class="intro"><div class="opening-title"><h2>Mở sách đầu năm</h2><img class="sprig" loading="lazy" src="/art/flower.webp" width="345" height="366" alt=""></div><div>{''.join(map(para,blocks('Mở sách đầu năm')))}</div>{mockup_html}</section>
 <section class="rare"><h2>Những nội dung đặc biệt nhất trong tập sách này:</h2><div class="features">{features}</div></section>
 <section id="muc-luc"><h2>Mục lục</h2><div class="contents"><nav aria-label="Chuyên mục">{''.join(link('#g-'+g['id'],g['title']) for g in toc)}</nav><div>{''.join(groups)}</div></div></section>
 <section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="interviewee">Nhân vật được phỏng vấn</option><option value="illustrator">Họa sĩ minh họa</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>

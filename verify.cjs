@@ -15,8 +15,19 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   p.on('console',m=>{if(m.type()==='error') errors.push(m.text())});
   await p.goto('http://127.0.0.1:4173/');
   assert.equal(await p.locator('h1').textContent(),'Sách chơi xuân');
-  assert.ok(await p.locator('figure img').evaluate(e=>e.naturalWidth>0));
+  assert.ok(await p.locator('.hero figure img').evaluate(e=>e.naturalWidth>0));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const mockup=p.locator('.book-mockup img');
+  await mockup.scrollIntoViewIfNeeded();
+  await mockup.evaluate(i=>i.decode());
+  assert.ok(await mockup.evaluate(i=>Math.abs(i.naturalWidth/i.naturalHeight-2048/1087)<.02));
+  assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),'https://sachchoixuan2027.vercel.app/images/cover/mockup-ntx-share.jpg');
+  assert.equal(await p.locator('meta[property="og:image:width"]').getAttribute('content'),'1200');
+  assert.equal(await p.locator('meta[property="og:image:height"]').getAttribute('content'),'630');
+  assert.equal(await p.locator('meta[name="twitter:card"]').getAttribute('content'),'summary_large_image');
+  assert.ok(!(await p.locator('#doc-thu').innerText()).includes('Mười trang trích từ Nhã Tập I.'));
+  await p.locator('#mo-sach').screenshot({path:'evidence/mockup-'+width+'.png'});
+  await p.evaluate(()=>window.scrollTo(0,0));
   await p.screenshot({path:'evidence/'+width+'.png'});
   const manuscripts = await p.locator('.features article:nth-child(2) a').evaluateAll(
     links => links.map(link => link.getBoundingClientRect().toJSON()));
@@ -24,9 +35,9 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.ok(manuscripts[0].bottom <= manuscripts[1].top);
   if(width < 641) {
     const button = await p.locator('.hero .cta').first().boundingBox();
-    const cover = await p.locator('figure').boundingBox();
+    const cover = await p.locator('.hero figure').boundingBox();
     assert.ok(button.y + button.height <= cover.y && button.y + button.height <= 844);
-    console.log('CTA', width, Math.round(button.y), await p.locator('figure img').evaluate(img=>img.currentSrc));
+    console.log('CTA', width, Math.round(button.y), await p.locator('.hero figure img').evaluate(img=>img.currentSrc));
   }
   assert.equal(await p.locator('.entry-intro').count(),45);
   assert.equal(await p.locator('.section-intro').count(),9);
