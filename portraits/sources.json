@@ -259,5 +259,12 @@
   "hoang-cuong": {
     "label": "Tư liệu do biên tập cung cấp",
     "source": ""
+  },
+  "pham-ngoc-diep": {
+    "source": "",
+    "image": "",
+    "label": "Nhã Nam cung cấp",
+    "status": "Ảnh do Nhã Nam cung cấp",
+    "kind": "Nguồn ảnh"
   }
 }
