@@ -90,7 +90,7 @@ PROFILE_NOTES = {
     'nam-thi': 'Hà Nội trong bài thơ là Hà Nội thời nhỏ, với con gà ngủ quên, khung cửa sổ và tiếng chân trên gác.',
     'nguyen-bao-sinh': '“Lục bát mùa xuân” gồm nhiều khổ đánh số. Trong một khổ thơ tình, đôi lứa ngồi chung một con đò, vừa vạch dấu lên thuyền thì nước sông đã trôi đi.',
     'nguyen-hoang-dieu-thuy': 'Chị viết “Chị đẹp và tờ vé số” về một buổi khai xuân ở công sở. Nhân vật của chị chọn cả áo len lẫn son môi màu đỏ cho ngày đi làm đầu tiên trong năm.',
-    'nguyen-huy-thiep': 'Ông viết “Trên cánh đồng vàng” từ thuở mới cầm bút. Bản thảo được tìm lại và in lần đầu trong Nhã Tập. Nhân vật chính là Huyền, cô bé mười tuổi mang cơm ra đồng cho mẹ.',
+    'nguyen-huy-thiep': 'Ông viết “Trên cánh đồng vàng” năm 1985, khi chưa nổi tiếng. Bản thảo được tìm lại và in lần đầu trong Nhã Tập. Nhân vật chính là Huyền, cô bé mười tuổi mang cơm ra đồng cho mẹ.',
     'nguyen-khac-ngan-vi': 'M, nhân vật trong “Một vệt gần giống nụ cười”, vừa ly hôn và mua nhà riêng. Mới dọn đến được vài hôm thì cống tắc.',
     'nguyen-manh-hung': 'Món anh chọn cho số Tết là canh hoa atisô nấu chân giò, thêm cà rốt và gừng tươi.',
     'nguyen-manh-tien': 'Anh cùng Vừ Mai Hương viết “Tết của người gái Mông”. Ở Đồng Văn, khi đào núi mới chớm nụ, người Mông đã sửa soạn ăn Tết theo lịch trăng của mình.',
