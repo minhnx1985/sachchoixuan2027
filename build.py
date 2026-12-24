@@ -90,8 +90,8 @@ def build(pack, out):
             reader_pages = proposed
             for page in reader_pages:
                 asset(pack/'assets'/page['image'].lstrip('/'), page['image'].lstrip('/'))
-    def pdf_link(label, page=None):
-        attrs = 'target="_blank" rel="noopener"'
+    def pdf_link(label, page=None, extra_attrs=''):
+        attrs = 'target="_blank" rel="noopener"' + (' ' + extra_attrs if extra_attrs else '')
         if page and reader_pages:
             attrs += f' data-reader-page="{page}"'
         return link(pdf + (f'#page={page}' if page else ''), label, attrs)
@@ -163,11 +163,14 @@ def build(pack, out):
                     credits.append(escape(c['displayName']))
             article = link('#mo-sach',title) if eid=='loi-ngo' and not pdf else escape(title)
             physical = item['previewPage']
+            preview_action = ''
             if pdf and type(physical) is int and 0 < physical <= (preview['pdfPageCount'] or float('inf')):
-                article += ' '+pdf_link('Đọc thử bài này',physical)
+                preview_action = pdf_link('Đọc thử',physical,'class="entry-preview" aria-label="Đọc thử '+escape(title,quote=True)+'"')
             summary = SUMMARIES[eid]
             intro = f'<p class="entry-intro">{escape(summary)}</p>' if summary else ''
-            rows.append(f'<div class="row" id="{eid}" tabindex="-1"><div>{article}{intro}<small>'+ ' · '.join(credits)+f'</small></div><span>{page or ""}</span></div>')
+            credit_line = '<small>'+ ' · '.join(credits)+'</small>'
+            footer = '<div class="entry-footer">'+credit_line+preview_action+'</div>' if preview_action else credit_line
+            rows.append(f'<div class="row" id="{eid}" tabindex="-1"><div class="entry-body"><div class="entry-title">{article}</div>{intro}{footer}</div><span>{page or ""}</span></div>')
         groups.append(f'<section id="g-{group["id"]}" tabindex="-1"><h3>{group["title"]}</h3><p class="section-intro">{escape(SECTIONS[group["id"]])}</p>'+''.join(rows)+'</section>')
     press_photos = json.loads((ROOT/'portraits/sources.json').read_text())
     grid, profiles = [], []
