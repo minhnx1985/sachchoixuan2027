@@ -93,6 +93,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.match(await p.locator('#an-ban').innerText(),/Giấy mỹ thuật 100 g\/m²/);
   assert.match(await p.locator('#an-ban').innerText(),/Bụng sách mạ nhũ vàng/);
   assert.match(await p.locator('#an-ban').innerText(),/Đóng triện Nhã Nam/);
+  assert.match(await p.locator('.edition--ban-dac-biet').innerText(),/Dành cho người sưu tầm và bạn thích sách đẹp/);
   for(const mode of ['ready','missing']){
    await p.route('**/fixture-'+mode,r=>r.fulfill({path:path.join(tmp,mode,'index.html'),contentType:'text/html'}));
    await p.goto('http://127.0.0.1:4173/fixture-'+mode);

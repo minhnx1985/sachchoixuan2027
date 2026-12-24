@@ -83,8 +83,9 @@ def build(pack, out):
             details.append(('Dấu triện', ed['seal']))
         details_html = '<dl class="edition-specs">' + ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>' for k,v in details) + '</dl>'
         limited = f'<p class="edition-limited">{ed["numberedPrintRun"]} bản đánh số từ 1 đến {ed["numberedPrintRun"]}</p>' if ed.get('numberedPrintRun') else ''
+        note = '<p class="edition-note">'+escape(ed['note'])+'</p>' if ed.get('note') else ''
         price_html = ('<p class="edition-price"><small>Giá bìa</small><strong>'+f'{price:,}'.replace(',','.')+' ₫</strong></p>') if price is not None else ''
-        editions.append(f'<article class="edition edition--{escape(ed["id"])}"><div class="edition-art">'+edition_cover+'</div><div class="edition-body"><h3>'+escape(ed['label'])+'</h3>'+price_html+details_html+limited+action+'</div></article>')
+        editions.append(f'<article class="edition edition--{escape(ed["id"])}"><div class="edition-art">'+edition_cover+'</div><div class="edition-body"><h3>'+escape(ed['label'])+'</h3>'+price_html+details_html+limited+note+action+'</div></article>')
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
     purchase = link('#an-ban','Xem các ấn bản','class="cta"') if sales else ''
     hero = blocks('Hero')

@@ -87,7 +87,7 @@ Thông tin chung lấy từ cấu hình sản xuất: tên sách, kích thước
 Bìa mềm, in trên giấy nhập khẩu 80 g/m².
 
 **Bản đặc biệt**  
-Bìa cứng carton nhập ngoại, ruột in giấy mỹ thuật 100 g/m², bụng sách mạ nhũ vàng, đóng triện Nhã Nam. 365 bản đánh số từ 1 đến 365.
+Bìa cứng carton nhập ngoại, ruột in giấy mỹ thuật 100 g/m², bụng sách mạ nhũ vàng, đóng triện Nhã Nam. 365 bản đánh số từ 1 đến 365. Dành cho người sưu tầm và bạn thích sách đẹp.
 
 Trước khi có link bán · Thông tin đặt sách sẽ được cập nhật tại đây.  
 Khi mở đặt trước · Đặt trước bản thường · Đặt trước bản đặc biệt  
