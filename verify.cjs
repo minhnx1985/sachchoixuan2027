@@ -49,7 +49,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal(await p.locator('.contents section').count(),9);
   assert.equal((await p.locator('.row>span').allTextContents()).filter(Boolean).length,49);
   assert.equal(await p.locator('#tet-cua-nguoi-gai-mong button').count(),2);
-  assert.equal(await p.locator('.person').count(),55);
+  assert.equal(await p.locator('.person').count(),56);
   const roleFilter = p.getByRole('combobox', {name:'Lọc người góp mặt theo vai trò'});
   await roleFilter.selectOption('illustrator');
   assert.equal(await p.locator('.person:visible').count(),3);
@@ -60,11 +60,12 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   await p.locator('input').fill('');
   await roleFilter.selectOption('');
 
-  for(const [pid,n] of [['hien-trang',4],['le-bich',2],['anh-tram',1]]){
+  for(const [pid,n] of [['hien-trang',2],['tu-chau',2],['le-bich',2],['anh-tram',1]]){
    const card=p.locator('.person[data-person="'+pid+'"]');
    if(width<641)await card.tap();else await card.click();
    assert.equal(await p.locator('.work').count(),n);
-   if(pid==='hien-trang')assert.equal(await p.locator('.work small').filter({hasText:/^Dịch/}).count(),3);
+   if(pid==='hien-trang')assert.equal(await p.locator('.work small').filter({hasText:/^Dịch/}).count(),1);
+   if(pid==='tu-chau')assert.equal(await p.locator('.work small').filter({hasText:/^Dịch/}).count(),2);
    if(pid==='anh-tram')assert.match(await p.locator('.profile p').first().innerText(),/thực hiện/);
    await p.keyboard.press('Shift+Tab');
    assert.ok(await p.locator('dialog').evaluate(d=>d.contains(document.activeElement)));

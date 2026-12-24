@@ -93,10 +93,10 @@
   {
     "id": "hien-trang",
     "name": "Hiền Trang",
-    "bio": "Hiền Trang viết truyện ngắn và tiểu thuyết, trong đó có Giấc mộng lang thang trên đồng cỏ úa và Chopin biến mất. Ở Nhã Tập I, cô góp một truyện ngắn và ba bản dịch.",
+    "bio": "Hiền Trang viết truyện ngắn và tiểu thuyết, trong đó có Giấc mộng lang thang trên đồng cỏ úa và Chopin biến mất.",
     "bioSourceUrl": "https://nhanam.vn/hien-trang",
     "portrait": null,
-    "bookIntro": "Hiền Trang góp truyện ngắn “Con hổ cuối cùng” và dịch ba tác phẩm của Anne Carson, Virginia Woolf và Úc Đạt Phu."
+    "bookIntro": "Hiền Trang góp truyện ngắn “Con hổ cuối cùng” và dịch bài thơ của Anne Carson trong Nhã Tập I."
   },
   {
     "id": "ho-anh-thai",
@@ -440,6 +440,15 @@
     "bioSourceUrl": "https://baotangvanhoc.vn/giai-thuong-nha-nuoc/dot-2-giai-thuong-nha-nuoc/nha-van-trung-trung-dinh/",
     "portrait": null,
     "bookIntro": "Trung Trung Đỉnh góp bài “Hữu Thỉnh, Hữu Thỉnh và Hữu Thỉnh” trong Nhã Tập I."
+  },
+  {
+    "id": "tu-chau",
+    "name": "Tú Châu",
+    "bio": null,
+    "bioSourceUrl": null,
+    "portrait": null,
+    "bookIntro": "Tú Châu dịch hai truyện “Nữ công tước và nhà kim hoàn” của Virginia Woolf và “Thủy triều xuân” của Úc Đạt Phu.",
+    "extraCredit": null
   },
   {
     "id": "uc-dat-phu",
