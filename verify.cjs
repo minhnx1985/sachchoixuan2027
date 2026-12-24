@@ -73,7 +73,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
    await a.click();assert.ok(await p.locator(dest).evaluate(e=>document.activeElement===e));
   }
   for(const id of ['phao-xuan','xuan-ha-noi']){
-   assert.equal(await p.locator('#'+id+'>span').textContent(),id==='phao-xuan'?'342':'350');
+   assert.equal(await p.locator('#'+id+'>span').textContent(),id==='phao-xuan'?'340':'348');
    await p.locator('#'+id+' button').first().click();
    assert.ok(await p.locator('dialog').isVisible());
    await p.locator('.close').click();
@@ -87,7 +87,18 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal(await p.locator('.person:visible').count(),1);
   await p.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await p.locator('.person:visible .avatar').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
-  assert.equal(await p.locator('#doc-thu a,#an-ban a').count(),0);
+  assert.equal(await p.locator('#an-ban a').count(),0);
+  assert.equal(await p.locator('#doc-thu a').getAttribute('href'),'/samples/sach-choi-xuan-2027-doc-thu.pdf');
+  assert.equal(await p.locator('.hero a[href="/samples/sach-choi-xuan-2027-doc-thu.pdf"]').count(),1);
+  for(const [id,pdfPage,printPage] of [['loi-ngo',1,4],['mot-ba-hai-ong',3,8],['thuy-trieu-xuan',5,172],['mot-ngay-o-cam-pha',7,297]]){
+    assert.equal(await p.locator('#'+id+' a').getAttribute('href'),'/samples/sach-choi-xuan-2027-doc-thu.pdf#page='+pdfPage);
+    assert.equal(await p.locator('#'+id+'>span').textContent(),String(printPage));
+  }
+  assert.equal(await p.locator('#tren-canh-dong-vang>span').textContent(),'319');
+  assert.equal(await p.locator('#mua-xuan-dep-nhat>span').textContent(),'378');
+  const sampleResponse=await p.request.get(new URL('/samples/sach-choi-xuan-2027-doc-thu.pdf',p.url()).href);
+  assert.equal(sampleResponse.status(),200);
+  assert.equal((await sampleResponse.body()).length,1056592);
   assert.match(await p.locator('#an-ban').innerText(),/365 bản đánh số từ 1 đến 365/);
   assert.match(await p.locator('#an-ban').innerText(),/Bìa cứng carton nhập ngoại/);
   assert.match(await p.locator('#an-ban').innerText(),/Giấy mỹ thuật 100 g\/m²/);

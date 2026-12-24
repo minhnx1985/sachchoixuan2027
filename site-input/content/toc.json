@@ -15,7 +15,7 @@
             "personId": null
           }
         ],
-        "previewPage": null
+        "previewPage": 1
       }
     ]
   },
@@ -34,7 +34,7 @@
             "role": "author"
           }
         ],
-        "previewPage": null
+        "previewPage": 3
       },
       {
         "id": "tet-cua-nguoi-gai-mong",
@@ -196,12 +196,12 @@
   {
     "id": "tho",
     "title": "Thơ",
-    "printPage": 123,
+    "printPage": 121,
     "entries": [
       {
         "id": "gui-sara",
         "title": "Gửi Sara",
-        "printPage": 124,
+        "printPage": 122,
         "credits": [
           {
             "personId": "ocean-vuong",
@@ -217,7 +217,7 @@
       {
         "id": "xxix-dau-do-day",
         "title": "XXIX. Dẫu dơ dáy (vết đồ ăn và nỗi tủi hổ và tất thảy) thì kết luận của tôi vẫn vậy khi đứng trước cửa nghe mùi hương anh và lưỡng lự",
-        "printPage": 129,
+        "printPage": 127,
         "credits": [
           {
             "personId": "anne-carson",
@@ -233,7 +233,7 @@
       {
         "id": "luc-bat-mua-xuan",
         "title": "Lục bát mùa xuân",
-        "printPage": 132,
+        "printPage": 130,
         "credits": [
           {
             "personId": "nguyen-bao-sinh",
@@ -245,7 +245,7 @@
       {
         "id": "thuc-giac",
         "title": "Thức giấc",
-        "printPage": 139,
+        "printPage": 137,
         "credits": [
           {
             "personId": "nam-thi",
@@ -257,7 +257,7 @@
       {
         "id": "som-xuan",
         "title": "Sớm Xuân",
-        "printPage": 140,
+        "printPage": 138,
         "credits": [
           {
             "personId": "nguyen-vinh-tien",
@@ -271,12 +271,12 @@
   {
     "id": "van-hoc-nuoc-ngoai",
     "title": "Văn học nước ngoài",
-    "printPage": 143,
+    "printPage": 141,
     "entries": [
       {
         "id": "nu-cong-tuoc-va-nha-kim-hoan",
         "title": "Nữ công tước và nhà kim hoàn",
-        "printPage": 145,
+        "printPage": 143,
         "credits": [
           {
             "personId": "virginia-woolf",
@@ -292,7 +292,7 @@
       {
         "id": "hai-chu-chim-xanh",
         "title": "Hai chú chim xanh",
-        "printPage": 154,
+        "printPage": 152,
         "credits": [
           {
             "personId": "d-h-lawrence",
@@ -308,7 +308,7 @@
       {
         "id": "thuy-trieu-xuan",
         "title": "Thủy triều xuân",
-        "printPage": 174,
+        "printPage": 172,
         "credits": [
           {
             "personId": "uc-dat-phu",
@@ -319,12 +319,12 @@
             "role": "translator"
           }
         ],
-        "previewPage": null
+        "previewPage": 5
       },
       {
         "id": "chau-chau-va-de-chuong",
         "title": "Châu chấu và dế chuông",
-        "printPage": 185,
+        "printPage": 183,
         "credits": [
           {
             "personId": "kawabata-yasunari",
@@ -342,12 +342,12 @@
   {
     "id": "gap-go-dau-nam",
     "title": "Gặp gỡ đầu năm",
-    "printPage": 191,
+    "printPage": 189,
     "entries": [
       {
         "id": "nguoi-tim-minh-tren-nui-cao",
         "title": "Người tìm mình trên núi cao",
-        "printPage": 192,
+        "printPage": 190,
         "credits": [
           {
             "personId": "anh-tram",
@@ -365,12 +365,12 @@
   {
     "id": "truyen-ngan-viet-duong-dai",
     "title": "Truyện ngắn Việt đương đại",
-    "printPage": 207,
+    "printPage": 205,
     "entries": [
       {
         "id": "nguoi-than",
         "title": "Người thân",
-        "printPage": 208,
+        "printPage": 206,
         "credits": [
           {
             "personId": "do-bich-thuy",
@@ -382,7 +382,7 @@
       {
         "id": "doi-giay-o-cua-phat",
         "title": "Đôi giày ở cửa Phật",
-        "printPage": 218,
+        "printPage": 216,
         "credits": [
           {
             "personId": "ho-anh-thai",
@@ -394,7 +394,7 @@
       {
         "id": "giac-mo-tai-sinh",
         "title": "Giấc mơ tái sinh",
-        "printPage": 226,
+        "printPage": 224,
         "credits": [
           {
             "personId": "nguyen-thi-thu-hue",
@@ -406,7 +406,7 @@
       {
         "id": "con-ho-cuoi-cung",
         "title": "Con hổ cuối cùng",
-        "printPage": 236,
+        "printPage": 234,
         "credits": [
           {
             "personId": "hien-trang",
@@ -418,7 +418,7 @@
       {
         "id": "chi-dep-va-to-ve-so",
         "title": "Chị đẹp và tờ vé số",
-        "printPage": 246,
+        "printPage": 244,
         "credits": [
           {
             "personId": "nguyen-hoang-dieu-thuy",
@@ -430,7 +430,7 @@
       {
         "id": "mot-vet-gan-giong-nu-cuoi",
         "title": "Một vệt gần giống nụ cười",
-        "printPage": 252,
+        "printPage": 250,
         "credits": [
           {
             "personId": "nguyen-khac-ngan-vi",
@@ -442,7 +442,7 @@
       {
         "id": "cai-tet-ben-kia-khu-rung",
         "title": "Cái Tết bên kia khu rừng",
-        "printPage": 262,
+        "printPage": 260,
         "credits": [
           {
             "personId": "le-khai-viet",
@@ -454,7 +454,7 @@
       {
         "id": "cho-khi-sau-no",
         "title": "Chờ khi sâu nở",
-        "printPage": 276,
+        "printPage": 274,
         "credits": [
           {
             "personId": "huynh-trong-khang",
@@ -466,7 +466,7 @@
       {
         "id": "dat-no-hoa",
         "title": "Đất nở hoa",
-        "printPage": 287,
+        "printPage": 285,
         "credits": [
           {
             "personId": "nguyen-thi-nhu-hien",
@@ -480,24 +480,24 @@
   {
     "id": "cao-thom-lan-gio-truoc-den",
     "title": "Cảo thơm lần giở trước đèn",
-    "printPage": 297,
+    "printPage": 295,
     "entries": [
       {
         "id": "mot-ngay-o-cam-pha",
         "title": "Một ngày ở Cẩm Phả",
-        "printPage": 299,
+        "printPage": 297,
         "credits": [
           {
             "personId": "tran-dan",
             "role": "author"
           }
         ],
-        "previewPage": null
+        "previewPage": 7
       },
       {
         "id": "tren-canh-dong-vang",
         "title": "Trên cánh đồng vàng",
-        "printPage": 321,
+        "printPage": 319,
         "credits": [
           {
             "personId": "nguyen-huy-thiep",
@@ -509,7 +509,7 @@
       {
         "id": "toi-viet-cho-nguoi",
         "title": "Tôi viết cho người...",
-        "printPage": 328,
+        "printPage": 326,
         "credits": [
           {
             "personId": "che-lan-vien",
@@ -521,7 +521,7 @@
       {
         "id": "mo-va-khep",
         "title": "Mở và khép",
-        "printPage": 330,
+        "printPage": 328,
         "credits": [
           {
             "personId": "che-lan-vien",
@@ -533,7 +533,7 @@
       {
         "id": "lanh-dam",
         "title": "Lãnh đạm",
-        "printPage": 332,
+        "printPage": 330,
         "credits": [
           {
             "personId": "che-lan-vien",
@@ -545,7 +545,7 @@
       {
         "id": "ngay-trong-khong",
         "title": "Ngày trống không",
-        "printPage": 333,
+        "printPage": 331,
         "credits": [
           {
             "personId": "che-lan-vien",
@@ -559,12 +559,12 @@
   {
     "id": "huong-vi-tet",
     "title": "Hương vị Tết",
-    "printPage": 335,
+    "printPage": 333,
     "entries": [
       {
         "id": "con-de-trong-nghe-thuat-tao-hinh-viet",
         "title": "Con dê trong nghệ thuật tạo hình Việt",
-        "printPage": 336,
+        "printPage": 334,
         "credits": [
           {
             "personId": "do-phan",
@@ -576,7 +576,7 @@
       {
         "id": "phao-xuan",
         "title": "Pháo Xuân",
-        "printPage": 342,
+        "printPage": 340,
         "credits": [
           {
             "personId": "andy-soloman",
@@ -588,7 +588,7 @@
       {
         "id": "xuan-ha-noi",
         "title": "Xuân Hà Nội",
-        "printPage": 350,
+        "printPage": 348,
         "credits": [
           {
             "personId": "chu-viet-ha",
@@ -600,7 +600,7 @@
       {
         "id": "tinh-tu-mua-xuan",
         "title": "Tình tự mùa xuân",
-        "printPage": 356,
+        "printPage": 354,
         "credits": [
           {
             "personId": "hoang-cuong",
@@ -612,7 +612,7 @@
       {
         "id": "bun-gao-lut-tron-chay",
         "title": "Bún gạo lứt trộn chay",
-        "printPage": 362,
+        "printPage": 360,
         "credits": [
           {
             "personId": "nguyen-minh-tien",
@@ -624,7 +624,7 @@
       {
         "id": "canh-hoa-atiso-nau-chan-gio",
         "title": "Canh hoa atiso nấu chân giò",
-        "printPage": 364,
+        "printPage": 362,
         "credits": [
           {
             "personId": "nguyen-manh-hung",
@@ -636,7 +636,7 @@
       {
         "id": "chang-de-co-lo-si",
         "title": "Chàng dê cổ lỗ sĩ",
-        "printPage": 366,
+        "printPage": 364,
         "credits": [
           {
             "personId": "linhrab",
@@ -648,7 +648,7 @@
       {
         "id": "bi-kip-song-khoe",
         "title": "Bí kíp sống khỏe",
-        "printPage": 370,
+        "printPage": 368,
         "credits": [
           {
             "personId": "le-bich",
@@ -660,7 +660,7 @@
       {
         "id": "bi-kip-song-ao",
         "title": "Bí kíp sống ảo",
-        "printPage": 375,
+        "printPage": 373,
         "credits": [
           {
             "personId": "le-bich",
@@ -672,7 +672,7 @@
       {
         "id": "mua-xuan-dep-nhat",
         "title": "Mùa xuân đẹp nhất",
-        "printPage": 380,
+        "printPage": 378,
         "credits": [
           {
             "personId": "nguyen-vinh-tien",

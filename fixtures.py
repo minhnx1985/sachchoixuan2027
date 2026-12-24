@@ -19,7 +19,7 @@ for ed, state in zip(cfg['editions'],['live','preorder']):
     ed.update(salesState=state, orderUrl='https://example.org/'+state, priceVnd=123000)
 config.write_text(json.dumps(cfg))
 samples = pack/'assets/samples'
-samples.mkdir()
+samples.mkdir(exist_ok=True)
 # Produce a one-page blank PDF with a valid cross-reference table.
 parts = [b'%PDF-1.4\n']
 offsets = [0]

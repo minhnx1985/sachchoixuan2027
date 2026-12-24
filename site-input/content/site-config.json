@@ -16,9 +16,9 @@
     "isbn": "978-632-07-2756-8"
   },
   "preview": {
-    "state": "pending",
-    "pdfUrl": null,
-    "pdfPageCount": null
+    "state": "ready",
+    "pdfUrl": "/samples/sach-choi-xuan-2027-doc-thu.pdf",
+    "pdfPageCount": 10
   },
   "editions": [
     {
