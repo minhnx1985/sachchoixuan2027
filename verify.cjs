@@ -109,6 +109,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.ok(await dealerLinks.evaluateAll(links => links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getBoundingClientRect().height>=44)));
   for(const logo of await p.locator('#dat-mua img').all()) { await logo.evaluate(i=>i.decode()); assert.ok(await logo.evaluate(i=>i.naturalWidth>0)); }
   assert.equal(await p.locator('#dat-mua img').count(),4);
+  assert.ok(await p.locator('#dat-mua img').evaluateAll(images => images.every(img=>getComputedStyle(img).mixBlendMode==='multiply')));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.locator('#dat-mua').screenshot({path:'evidence/dealers-'+width+'.png'});
   assert.ok(!(await p.locator('#an-ban').innerText()).includes('Thông tin đặt sách sẽ được cập nhật tại đây.'));
