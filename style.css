@@ -175,6 +175,11 @@ header .brand-logo {width:48px}
 @media(max-width:640px) {.edition-cover {width:min(100%,220px)}}
 
 .publisher .publisher-logo {display:block;width:44px;height:auto;flex-shrink:0}
+.publisher-meta{display:flex;flex-direction:column;min-width:0;gap:3px}
+.visit-counter{font:500 11px/1.35 system-ui,sans-serif;color:#59675c;font-variant-numeric:tabular-nums}
+footer{gap:12px}
+footer>.cta{flex-shrink:0;margin-inline-start:auto}
+@media(max-width:640px){footer{flex-wrap:wrap;gap:10px}.visit-counter{font-size:11px}}
 @media(max-width:640px){.publisher .publisher-logo {width:40px}.publisher {gap:12px}}
 
 
