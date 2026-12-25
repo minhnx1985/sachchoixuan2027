@@ -11,6 +11,7 @@ shutil.copytree(PACK,pack)
 config = pack/'content/site-config.json'
 toc = pack/'content/toc.json'
 cfg = json.loads(config.read_text())
+cfg.pop("dealers", None)  # Isolate the old edition-level purchase-state fixtures.
 groups = json.loads(toc.read_text())
 groups[0]['entries'][0]['previewPage'] = 1
 toc.write_text(json.dumps(groups))

@@ -116,5 +116,35 @@
     "assetFile": "assets/cover/mockup-ntx.jpg",
     "alt": "Mockup Sách chơi xuân Đinh Mùi 2027, bìa sách và trang đôi minh họa cánh đồng vàng của truyện Nguyễn Huy Thiệp.",
     "caption": "Bìa sách và trang mở đầu “Trên cánh đồng vàng” của Nguyễn Huy Thiệp (hình mô phỏng)."
-  }
+  },
+  "dealers": [
+    {
+      "id": "binh-ban-book",
+      "name": "Bình Bán Book",
+      "orderUrl": "https://www.facebook.com/binhbanbookofficial",
+      "logoSource": "https://binhbanbook.com/wp-content/uploads/2026/08/1786592633392_1475925520846516412_1475925520846516412_01e879b87b134588a3fb091619afc6cf.jpg",
+      "identitySource": "https://binhbanbook.com/"
+    },
+    {
+      "id": "sach-thanh-vinh",
+      "name": "Sách Thành Vinh",
+      "orderUrl": "https://www.facebook.com/sach.thanhvinh",
+      "logoSource": "https://vietbooks.com.vn/wp-content/uploads/2020/04/Logonew.png",
+      "identitySource": "https://vietbooks.com.vn/gioi-thieu/"
+    },
+    {
+      "id": "nhung-vi-sao",
+      "name": "Tiệm sách Những Vì Sao",
+      "orderUrl": "https://www.facebook.com/TiemSachNhungvisao",
+      "logoSource": "https://nhungvisao.com/images/systemImages/logo102.png",
+      "identitySource": "https://nhungvisao.com/"
+    },
+    {
+      "id": "fahasa",
+      "name": "FAHASA",
+      "orderUrl": "https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i.html",
+      "logoSource": "https://fahasasg.com.vn/wp-content/uploads/2024/03/cropped-FAHSA-ICON-192x192.png",
+      "identitySource": "https://fahasasg.com.vn/"
+    }
+  ]
 }

@@ -197,8 +197,8 @@
   {
     "id": "ngo-hai-son",
     "name": "Ngô Hải Sơn",
-    "bio": null,
-    "bioSourceUrl": null,
+    "bio": "Ngô Hải Sơn (Dr. Kai, sinh năm 1987) là bác sĩ phẫu thuật tạo hình tại Bệnh viện Hữu nghị Việt Đức, Hà Nội. Tháng 7/2024, anh trở thành người Việt Nam đầu tiên lên đỉnh K2. Tháng 5/2026, anh là người Việt Nam đầu tiên hoàn thành Everest Triple Crown, chinh phục ba đỉnh Everest, Lhotse và Nuptse trong bốn ngày.",
+    "bioSourceUrl": "https://tuoitre.vn/ngo-hai-son-nguoi-viet-nam-dau-tien-lap-ky-tich-everest-triple-crown-20260525090630849.htm",
     "portrait": null,
     "bookIntro": "Bác sĩ Ngô Hải Sơn là nhân vật trong bài phỏng vấn “Người tìm mình trên núi cao” về công việc phẫu thuật và hành trình leo núi.",
     "extraCredit": null
@@ -265,8 +265,8 @@
   {
     "id": "nguyen-minh-tien",
     "name": "Nguyễn Minh Tiến",
-    "bio": null,
-    "bioSourceUrl": null,
+    "bio": "Nguyễn Minh Tiến là đầu bếp có hơn 20 năm kinh nghiệm trong lĩnh vực ẩm thực. Anh cùng đầu bếp Trịnh Văn Bắc sáng lập Sense Food Lab tại Hà Nội, nơi tổ chức các khóa học nghề bếp và trải nghiệm ẩm thực kết hợp dinh dưỡng, kỹ thuật chế biến và sáng tạo món ăn.",
+    "bioSourceUrl": "https://cafebiz.vn/sense-food-lab-hanh-trinh-danh-thuc-giac-quan-va-chap-canh-uoc-mo-nghe-bep-17625052811321329.chn",
     "portrait": null,
     "bookIntro": "Nguyễn Minh Tiến góp bài “Bún gạo lứt trộn chay” trong Nhã Tập I."
   },
@@ -289,8 +289,8 @@
   {
     "id": "nguyen-thi-nhu-hien",
     "name": "Nguyễn Thị Như Hiền",
-    "bio": null,
-    "bioSourceUrl": null,
+    "bio": "Nguyễn Thị Như Hiền sinh năm 1990, quê Nông Sơn, Quảng Nam. Chị viết truyện ngắn và văn học thiếu nhi, thường lấy cảm hứng từ quê nhà và đời sống người xa xứ. Chị đã xuất bản Mưa qua triền rang và đoạt giải nhất cuộc thi viết Hương vị Tết của báo Người Lao Động năm 2023.",
+    "bioSourceUrl": "https://baodanang.vn/nguyen-thi-nhu-hien-que-nha-bam-re-trong-tung-con-chu-3129535.html",
     "portrait": null,
     "bookIntro": "Nguyễn Thị Như Hiền góp bài “Đất nở hoa” trong Nhã Tập I."
   },
@@ -327,8 +327,10 @@
     "bio": null,
     "bioSourceUrl": null,
     "portrait": null,
-    "bookIntro": "Nguyễn Văn Đệ có tên trong danh sách người góp mặt trên bìa Nhã Tập I.",
-    "extraCredit": null
+    "bookIntro": "Nguyễn Văn Đệ viết thư pháp chữ “Nhã Tập Xuân” trên bìa và trong trang 3 của ấn phẩm.",
+    "extraCredit": {
+      "label": "Thư pháp"
+    }
   },
   {
     "id": "nguyen-vinh-tien",
@@ -493,8 +495,8 @@
   {
     "id": "vu-mai-huong",
     "name": "Vừ Mai Hương",
-    "bio": null,
-    "bioSourceUrl": null,
+    "bio": "Vừ Mai Hương (Vừ Thị Mai Hương) là nhà văn người Mông, sinh ra ở Sủng Là, Đồng Văn, Hà Giang. Chị tốt nghiệp Đại học Kinh tế Quốc dân và Đại học Ngoại ngữ, từng làm việc trong ngành du lịch tại Hà Giang. Tập truyện ngắn Bay trong gió núi thể hiện sự gắn bó của chị với cao nguyên đá Đồng Văn, phong tục và đời sống người Mông, đặc biệt là thân phận người phụ nữ.",
+    "bioSourceUrl": "https://baotuyenquang.com.vn/van-hoa/202412/vu-thi-mai-huong-nguoi-ke-truyen-thay-loi-da-nui-10e3ed0",
     "portrait": null,
     "bookIntro": "Vừ Mai Hương góp bài “Tết của người gái Mông” trong Nhã Tập I."
   }

@@ -119,8 +119,23 @@ def build(pack, out):
         note = '<p class="edition-note">'+escape(ed['note'])+'</p>' if ed.get('note') else ''
         price_html = ('<p class="edition-price"><small>Giá bìa</small><strong>'+f'{price:,}'.replace(',','.')+' ₫</strong></p>') if price is not None else ''
         editions.append(f'<article class="edition edition--{escape(ed["id"])}"><div class="edition-art">'+edition_cover+'</div><div class="edition-body"><h3>'+escape(ed['label'])+'</h3>'+price_html+details_html+limited+note+action+'</div></article>')
+    dealer_links = []
+    for dealer in cfg.get('dealers', []):
+        did = dealer['id']
+        url = urlsplit(dealer['orderUrl'])
+        if not re.fullmatch(r'[a-z0-9-]+', did) or url.scheme != 'https' or url.hostname not in {'www.facebook.com', 'www.fahasa.com'}:
+            continue
+        image = ''
+        source = pack/'assets'/'dealers'/f'{did}.webp'
+        if source.is_file():
+            dest = f'images/dealers/{did}.webp'
+            asset(source, dest)
+            image = f'<img src="/{dest}" width="160" height="54" alt="" loading="lazy" decoding="async">'
+        name = escape(dealer['name'])
+        dealer_links.append(f'<a class="dealer-link" href="{escape(dealer["orderUrl"], quote=True)}" target="_blank" rel="noopener noreferrer"><span class="dealer-logo">{image}</span><span>{name}</span></a>')
+    dealers_html = '<div class="dealer-orders" id="dat-mua"><h3>Đặt mua sách tại đây:</h3><div class="dealer-links">'+''.join(dealer_links)+'</div></div>' if dealer_links else ''
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
-    purchase = link('#an-ban','Xem các ấn bản','class="cta"') if sales else ''
+    purchase = link('#dat-mua','Đặt mua sách','class="cta"') if dealer_links else (link('#an-ban','Xem các ấn bản','class="cta"') if sales else '')
     hero = blocks('Hero')
     read_action = link('#doc-thu','Đọc thử','class="cta" data-reader-page="1"') if reader_pages else (link(pdf,'Đọc thử','class="cta" target="_blank" rel="noopener"') if pdf else '')
     if purchase:
@@ -193,6 +208,8 @@ def build(pack, out):
         avatar = '<span aria-hidden="true" class="avatar">'+avatar+'</span>'
         if 'minh họa' in (p.get('extraCredit') or {}).get('label', '').lower():
             roles[pid].add('illustrator')
+        if (p.get('extraCredit') or {}).get('label') == 'Thư pháp':
+            roles[pid].add('calligrapher')
         role_list = ' '.join(sorted(roles[pid]))
         grid.append(f'<button class="person" data-roles="{role_list}" data-alias="{escape(ALIASES.get(pid, EMPTY))}" data-person="{pid}">{avatar}<span>{name}</span></button>')
         bio = p['bio'] if p.get('bioSourceUrl') and p['bio'] else p['bookIntro']
@@ -234,9 +251,9 @@ def build(pack, out):
 <section id="mo-sach" class="intro"><div class="opening-title"><h2>Mở sách đầu năm</h2><img class="sprig" loading="lazy" src="/art/flower.webp" width="345" height="366" alt=""></div><div>{''.join(map(para,blocks('Mở sách đầu năm')))}</div>{mockup_html}</section>
 <section class="rare"><h2>Những nội dung đặc biệt nhất trong tập sách này:</h2><div class="features">{features}</div></section>
 <section id="muc-luc"><h2>Mục lục</h2><div class="contents"><nav aria-label="Chuyên mục">{''.join(link('#g-'+g['id'],g['title']) for g in toc)}</nav><div>{''.join(groups)}</div></div></section>
-<section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="interviewee">Nhân vật được phỏng vấn</option><option value="illustrator">Họa sĩ minh họa</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
+<section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="interviewee">Nhân vật được phỏng vấn</option><option value="illustrator">Họa sĩ minh họa</option><option value="calligrapher">Thư pháp</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
 {sample_section}
-<section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending else ''}</section></main>
+<section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{dealers_html}{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending and not dealer_links else ''}</section></main>
 <footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><img class="publisher-logo" src="/brand/nxb-ha-noi.png" width="512" height="512" alt="Nhà xuất bản Hà Nội"><span>Nhã Nam * Nhà xuất bản Hà Nội</span></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
     (out/'index.html').write_text(html)
     for name in ['brand/nha-nam.png', 'brand/nxb-ha-noi.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js']:
