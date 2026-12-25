@@ -34,7 +34,7 @@ Trong sách có một cái Tết của người gái Mông, một Sài Gòn nh�
 
 Khi nghe tin Anne Carson được trao giải Nobel Văn chương 2026, chúng tôi ao ước Tết này có được một bài thơ của bà. Vậy mà vừa kịp. Khúc tango thứ hai mươi chín, cũng là khúc cuối trong tập *Vẻ đẹp của người chồng*, có mặt trong Nhã Tập I qua bản dịch của Hiền Trang.
 
-### Hai bản thảo tìm lại được
+### Hai bản thảo lần đầu công bố
 
 Dưới mấy dòng về hai vợ chồng anh thợ mỏ đi về trong “đêm xuân màu than”, Trần Dần đề năm 1965. Bản thảo *Một ngày ở Cẩm Phả* đề năm 1965, bấy lâu tưởng đã thất lạc, nay mới tìm lại được. Cũng trong tập sách này có *Trên cánh đồng vàng*, một truyện ngắn Nguyễn Huy Thiệp viết năm 1985, khi ông chưa nổi tiếng. Bản thảo mới được tìm thấy và truyện chưa từng được in.
 
