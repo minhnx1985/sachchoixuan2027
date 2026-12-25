@@ -96,6 +96,7 @@ def build(pack, out):
             attrs += f' data-reader-page="{page}"'
         return link(pdf + (f'#page={page}' if page else ''), label, attrs)
     editions, sales, pending = [], False, False
+    publisher_orders = []
     for i, ed in enumerate(cfg['editions']):
         url = urlsplit(ed['orderUrl'] or '')
         state = ed['salesState']
@@ -106,7 +107,11 @@ def build(pack, out):
             order_label = ed.get('orderLabel') or default_label
             aria_label = f'{default_label} tại Nhã Nam' if url.hostname == 'nhanam.vn' else default_label
             attrs = f'class="cta" target="_blank" rel="noopener noreferrer" aria-label="{escape(aria_label, quote=True)}"'
-            action = '<div class="edition-order">'+link(url.geturl(),order_label,attrs)+'</div>'
+            if ed.get('orderPlacement') == 'retailers' and url.hostname == 'nhanam.vn':
+                publisher_attrs = f'class="publisher-order-link" target="_blank" rel="noopener noreferrer" aria-label="{escape(aria_label,quote=True)}"'
+                publisher_orders.append(link(url.geturl(),ed['label'],publisher_attrs))
+            else:
+                action = '<div class="edition-order">'+link(url.geturl(),order_label,attrs)+'</div>'
         elif state == 'soldOut':
             action = para('Đã hết lượt đặt của ấn bản này.')
         else:
@@ -137,9 +142,12 @@ def build(pack, out):
             image = f'<img src="/{dest}" width="160" height="54" alt="" loading="lazy" decoding="async">'
         name = escape(dealer['name'])
         dealer_links.append(f'<a class="dealer-link" href="{escape(dealer["orderUrl"], quote=True)}" target="_blank" rel="noopener noreferrer"><span class="dealer-logo">{image}</span><span>{name}</span></a>')
-    dealers_html = '<div class="dealer-orders" id="dat-mua"><h3>Đặt mua sách tại đây:</h3><div class="dealer-links">'+''.join(dealer_links)+'</div></div>' if dealer_links else ''
+    publisher_tile = ('<div class="dealer-publisher"><span class="dealer-logo"><img src="/brand/nha-nam.png" width="216" height="209" alt="" loading="lazy" decoding="async"></span><span>Nhã Nam</span><div class="publisher-order-links">'+''.join(publisher_orders)+'</div></div>') if publisher_orders else ''
+    has_retailers = bool(dealer_links or publisher_orders)
+    dealer_grid_class = 'dealer-links dealer-links--publisher' if publisher_orders else 'dealer-links'
+    dealers_html = '<div class="dealer-orders" id="dat-mua"><h3>Đặt mua sách tại đây:</h3><div class="'+dealer_grid_class+'">'+publisher_tile+''.join(dealer_links)+'</div></div>' if has_retailers else ''
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
-    purchase = link('#dat-mua','Đặt mua sách','class="cta"') if dealer_links else (link('#an-ban','Xem các ấn bản','class="cta"') if sales else '')
+    purchase = link('#dat-mua','Đặt mua sách','class="cta"') if has_retailers else (link('#an-ban','Xem các ấn bản','class="cta"') if sales else '')
     hero = blocks('Hero')
     read_action = link('#doc-thu','Đọc thử','class="cta" data-reader-page="1"') if reader_pages else (link(pdf,'Đọc thử','class="cta" target="_blank" rel="noopener"') if pdf else '')
     if purchase:
@@ -257,7 +265,7 @@ def build(pack, out):
 <section id="muc-luc"><h2>Mục lục</h2><div class="contents"><nav aria-label="Chuyên mục">{''.join(link('#g-'+g['id'],g['title']) for g in toc)}</nav><div>{''.join(groups)}</div></div></section>
 <section id="nguoi"><div class="directory-tools"><div><h2>Người góp mặt</h2>{para(blocks('Người góp mặt')[1])}</div><div class="directory-fields"><input type="search" aria-label="Tìm theo tên" placeholder="Tìm theo tên"><select aria-label="Lọc người góp mặt theo vai trò"><option value="">Mọi vai trò</option><option value="author">Tác giả</option><option value="translator">Dịch giả</option><option value="interviewer">Người thực hiện</option><option value="interviewee">Nhân vật được phỏng vấn</option><option value="illustrator">Họa sĩ minh họa</option><option value="calligrapher">Thư pháp</option></select></div></div><p role="status"></p><div class="grid">{''.join(grid)}</div></section>
 {sample_section}
-<section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{dealers_html}{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending and not dealer_links else ''}</section></main>
+<section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{dealers_html}{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending and not has_retailers else ''}</section></main>
 <footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><img class="publisher-logo" src="/brand/nxb-ha-noi.png" width="512" height="512" alt="Nhà xuất bản Hà Nội"><span>Nhã Nam * Nhà xuất bản Hà Nội</span></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
     (out/'index.html').write_text(html)
     for name in ['brand/nha-nam.png', 'brand/nxb-ha-noi.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js']:

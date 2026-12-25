@@ -19,6 +19,7 @@ cfg['preview'] = dict(state='ready', pdfUrl='/samples/test.pdf',pdfPageCount=1)
 for ed, state in zip(cfg['editions'],['live','preorder']):
     ed.update(salesState=state, orderUrl='https://example.org/'+state, priceVnd=123000)
     ed.pop('orderLabel', None)
+    ed.pop('orderPlacement', None)
 config.write_text(json.dumps(cfg))
 samples = pack/'assets/samples'
 samples.mkdir(exist_ok=True)

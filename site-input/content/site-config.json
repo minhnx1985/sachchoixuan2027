@@ -95,7 +95,8 @@
       "artworkPath": null,
       "orderUrl": "https://nhanam.vn/sach-choi-xuan-nha-tap-1",
       "salesState": "live",
-      "orderLabel": "Mua tại Nhã Nam"
+      "orderLabel": "Mua tại Nhã Nam",
+      "orderPlacement": "retailers"
     },
     {
       "id": "ban-dac-biet",
@@ -111,7 +112,8 @@
       "salesState": "live",
       "seal": "Đóng triện Nhã Nam",
       "note": "Dành cho người sưu tầm và bạn thích sách đẹp.",
-      "orderLabel": "Mua tại Nhã Nam"
+      "orderLabel": "Mua tại Nhã Nam",
+      "orderPlacement": "retailers"
     }
   ],
   "mockup": {

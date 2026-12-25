@@ -98,18 +98,18 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal(await p.locator('.person:visible').count(),1);
   await p.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await p.locator('.person:visible .avatar').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
-  const ordinaryBuy=p.locator('.edition--ban-thuong .edition-order a');
-  const specialBuy=p.locator('.edition--ban-dac-biet .edition-order a');
+  assert.equal(await p.locator('.editions .edition-order').count(),0);
+  const publisher=p.locator('#dat-mua .dealer-publisher');
+  const ordinaryBuy=publisher.getByRole('link',{name:'Mua bản thường tại Nhã Nam',exact:true});
+  const specialBuy=publisher.getByRole('link',{name:'Mua bản đặc biệt tại Nhã Nam',exact:true});
+  assert.equal(await publisher.locator('.dealer-logo img').getAttribute('src'),'/brand/nha-nam.png');
   assert.equal(await ordinaryBuy.getAttribute('href'),'https://nhanam.vn/sach-choi-xuan-nha-tap-1');
   assert.equal(await specialBuy.getAttribute('href'),'https://nhanam.vn/sach-choi-xuan-nha-tap-1-ban-dac-biet');
-  assert.equal(await ordinaryBuy.textContent(),'Mua tại Nhã Nam');
-  assert.equal(await specialBuy.textContent(),'Mua tại Nhã Nam');
-  assert.equal(await ordinaryBuy.getAttribute('aria-label'),'Mua bản thường tại Nhã Nam');
-  assert.equal(await specialBuy.getAttribute('aria-label'),'Mua bản đặc biệt tại Nhã Nam');
+  assert.equal(await ordinaryBuy.textContent(),'Bản thường');
+  assert.equal(await specialBuy.textContent(),'Bản đặc biệt');
   for (const buy of [ordinaryBuy,specialBuy]) {assert.equal(await buy.getAttribute('target'),'_blank'); assert.ok((await buy.boundingBox()).height>=44);}
-  if(width>640){const a=await ordinaryBuy.boundingBox(), b=await specialBuy.boundingBox(); assert.ok(Math.abs((a.y+a.height)-(b.y+b.height))<2)}
-  await p.locator('.editions').scrollIntoViewIfNeeded();
-  await p.locator('.editions').screenshot({path:'evidence/edition-buy-'+width+'.png'});
+  assert.equal(await publisher.locator('.publisher-order-link').count(),2);
+  assert.equal(await p.locator('#dat-mua .dealer-publisher').count(),1);
   const dealerLinks = p.locator('#dat-mua .dealer-link');
   assert.equal(await p.locator('#dat-mua h3').textContent(),'Đặt mua sách tại đây:');
   assert.deepEqual(await dealerLinks.evaluateAll(links => links.map(a=>a.getAttribute('href'))),[
@@ -120,7 +120,7 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal(await dealerLinks.count(),4);
   assert.ok(await dealerLinks.evaluateAll(links => links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getBoundingClientRect().height>=44)));
   for(const logo of await p.locator('#dat-mua img').all()) { await logo.evaluate(i=>i.decode()); assert.ok(await logo.evaluate(i=>i.naturalWidth>0)); }
-  assert.equal(await p.locator('#dat-mua img').count(),4);
+  assert.equal(await p.locator('#dat-mua img').count(),5);
   assert.ok(await p.locator('#dat-mua img').evaluateAll(images => images.every(img=>getComputedStyle(img).mixBlendMode==='multiply')));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.locator('#dat-mua').screenshot({path:'evidence/dealers-'+width+'.png'});
