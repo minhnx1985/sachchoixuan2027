@@ -108,8 +108,7 @@ def build(pack, out):
             aria_label = f'{default_label} tại Nhã Nam' if url.hostname == 'nhanam.vn' else default_label
             attrs = f'class="cta" target="_blank" rel="noopener noreferrer" aria-label="{escape(aria_label, quote=True)}"'
             if ed.get('orderPlacement') == 'retailers' and url.hostname == 'nhanam.vn':
-                publisher_attrs = f'class="publisher-order-link" target="_blank" rel="noopener noreferrer" aria-label="{escape(aria_label,quote=True)}"'
-                publisher_orders.append(link(url.geturl(),ed['label'],publisher_attrs))
+                publisher_orders.append(f'<a class="dealer-link dealer-link--publisher" href="{escape(url.geturl(),quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{escape(aria_label,quote=True)}"><span class="dealer-logo"><img src="/brand/nha-nam.png" width="216" height="209" alt="" loading="lazy" decoding="async"></span><span>Nhã Nam<br><span class="dealer-edition">{escape(ed["label"])}</span></span></a>')
             else:
                 action = '<div class="edition-order">'+link(url.geturl(),order_label,attrs)+'</div>'
         elif state == 'soldOut':
@@ -142,10 +141,9 @@ def build(pack, out):
             image = f'<img src="/{dest}" width="160" height="54" alt="" loading="lazy" decoding="async">'
         name = escape(dealer['name'])
         dealer_links.append(f'<a class="dealer-link" href="{escape(dealer["orderUrl"], quote=True)}" target="_blank" rel="noopener noreferrer"><span class="dealer-logo">{image}</span><span>{name}</span></a>')
-    publisher_tile = ('<div class="dealer-publisher"><span class="dealer-logo"><img src="/brand/nha-nam.png" width="216" height="209" alt="" loading="lazy" decoding="async"></span><span>Nhã Nam</span><div class="publisher-order-links">'+''.join(publisher_orders)+'</div></div>') if publisher_orders else ''
     has_retailers = bool(dealer_links or publisher_orders)
     dealer_grid_class = 'dealer-links dealer-links--publisher' if publisher_orders else 'dealer-links'
-    dealers_html = '<div class="dealer-orders" id="dat-mua"><h3>Đặt mua sách tại đây:</h3><div class="'+dealer_grid_class+'">'+publisher_tile+''.join(dealer_links)+'</div></div>' if has_retailers else ''
+    dealers_html = '<div class="dealer-orders" id="dat-mua"><h3>Đặt mua sách tại đây:</h3><div class="'+dealer_grid_class+'">'+''.join(publisher_orders+dealer_links)+'</div></div>' if has_retailers else ''
     nav = ''.join(link('#'+i,n) for i,n in [('muc-luc','Mục lục'),('nguoi','Người góp mặt'),('an-ban','Các ấn bản')])
     purchase = link('#dat-mua','Đặt mua sách','class="cta"') if has_retailers else (link('#an-ban','Xem các ấn bản','class="cta"') if sales else '')
     hero = blocks('Hero')
