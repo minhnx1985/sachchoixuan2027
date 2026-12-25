@@ -56,17 +56,6 @@
     "bookIntro": "D. H. Lawrence góp bài “Hai chú chim xanh” trong Nhã Tập I."
   },
   {
-    "id": "dao-le-kim-oanh",
-    "name": "Đào Lê Kim Oanh",
-    "bio": null,
-    "bioSourceUrl": null,
-    "portrait": null,
-    "bookIntro": "Đào Lê Kim Oanh tham gia ban mỹ thuật, phối hợp thiết kế Sách chơi xuân Đinh Mùi 2027.",
-    "extraCredit": {
-      "label": "Ban mỹ thuật"
-    }
-  },
-  {
     "id": "do-bich-thuy",
     "name": "Đỗ Bích Thúy",
     "bio": "Đỗ Bích Thúy là nhà văn quê Hà Giang. Miền núi phía Bắc là một không gian quen thuộc trong các sáng tác của chị.",
@@ -218,17 +207,6 @@
     "bioSourceUrl": "https://nhanam.vn/nguyen-hoang-dieu-thuy",
     "portrait": null,
     "bookIntro": "Nguyễn Hoàng Diệu Thủy góp bài “Chị đẹp và tờ vé số” trong Nhã Tập I."
-  },
-  {
-    "id": "nguyen-hong-nhung",
-    "name": "Nguyễn Hồng Nhung",
-    "bio": null,
-    "bioSourceUrl": null,
-    "portrait": null,
-    "bookIntro": "Nguyễn Hồng Nhung tham gia chế bản và hoàn thiện bản dàn trang của Nhã Tập I.",
-    "extraCredit": {
-      "label": "Chế bản"
-    }
   },
   {
     "id": "nguyen-huy-thiep",

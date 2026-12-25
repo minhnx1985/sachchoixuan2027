@@ -89,7 +89,17 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.match(await p.locator('.person[data-person="nhuoc-lac"]').getAttribute('data-roles'),/\bauthor\b/);
   assert.equal((await p.locator('.row>span').allTextContents()).filter(Boolean).length,50);
   assert.equal(await p.locator('#tet-cua-nguoi-gai-mong button').count(),2);
-  assert.equal(await p.locator('.person').count(),56);
+  assert.equal(await p.locator('.person').count(),54);
+  for (const [pid,name] of [['dao-le-kim-oanh','Đào Lê Kim Oanh'],['nguyen-hong-nhung','Nguyễn Hồng Nhung']]) {
+    assert.equal(await p.locator('[data-person="'+pid+'"]').count(),0);
+    assert.equal(await p.locator('#p-'+pid).count(),0);
+    await p.locator('input').fill(name);
+    assert.equal(await p.locator('.person:visible').count(),0);
+    assert.match(await p.locator('#nguoi [role="status"]').innerText(),/Chưa tìm thấy tên này/);
+  }
+  await p.locator('input').fill('');
+  assert.equal(await p.locator('.person:visible').count(),54);
+  assert.equal(await p.locator('#nguoi [role="status"]').innerText(),'54 người góp mặt');
   const roleFilter = p.getByRole('combobox', {name:'Lọc người góp mặt theo vai trò'});
   await roleFilter.selectOption('illustrator');
   assert.equal(await p.locator('.person:visible').count(),3);
