@@ -201,6 +201,8 @@ header .brand-logo {width:48px}
 .edition-limited{margin:18px 0 0;font-size:19px;line-height:1.3;color:#f2d99b}
 .edition-note{margin:10px 0 0;font-size:17px;line-height:1.45;color:#ded9bf}
 .edition .cta{align-self:flex-start;margin-top:24px}
+.edition-order{margin-top:auto;padding-top:24px}
+.edition-order .cta{margin-top:0;justify-content:center;min-height:46px}
 .edition--ban-dac-biet .cta{background:var(--paper);color:var(--title-stock)}
 #an-ban>.editions+p{font-style:italic;color:#455645;margin-top:20px}
 @media(max-width:780px) AND (min-width:641px){.edition-body{padding-inline:22px}.edition-price{display:block}.edition-price small{display:block;margin-bottom:4px}.edition-specs div{grid-template-columns:1fr;gap:3px}}

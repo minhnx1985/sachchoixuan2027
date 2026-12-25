@@ -98,6 +98,18 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   assert.equal(await p.locator('.person:visible').count(),1);
   await p.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await p.locator('.person:visible .avatar').evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
+  const ordinaryBuy=p.locator('.edition--ban-thuong .edition-order a');
+  const specialBuy=p.locator('.edition--ban-dac-biet .edition-order a');
+  assert.equal(await ordinaryBuy.getAttribute('href'),'https://nhanam.vn/sach-choi-xuan-nha-tap-1');
+  assert.equal(await specialBuy.getAttribute('href'),'https://nhanam.vn/sach-choi-xuan-nha-tap-1-ban-dac-biet');
+  assert.equal(await ordinaryBuy.textContent(),'Mua tại Nhã Nam');
+  assert.equal(await specialBuy.textContent(),'Mua tại Nhã Nam');
+  assert.equal(await ordinaryBuy.getAttribute('aria-label'),'Mua bản thường tại Nhã Nam');
+  assert.equal(await specialBuy.getAttribute('aria-label'),'Mua bản đặc biệt tại Nhã Nam');
+  for (const buy of [ordinaryBuy,specialBuy]) {assert.equal(await buy.getAttribute('target'),'_blank'); assert.ok((await buy.boundingBox()).height>=44);}
+  if(width>640){const a=await ordinaryBuy.boundingBox(), b=await specialBuy.boundingBox(); assert.ok(Math.abs((a.y+a.height)-(b.y+b.height))<2)}
+  await p.locator('.editions').scrollIntoViewIfNeeded();
+  await p.locator('.editions').screenshot({path:'evidence/edition-buy-'+width+'.png'});
   const dealerLinks = p.locator('#dat-mua .dealer-link');
   assert.equal(await p.locator('#dat-mua h3').textContent(),'Đặt mua sách tại đây:');
   assert.deepEqual(await dealerLinks.evaluateAll(links => links.map(a=>a.getAttribute('href'))),[

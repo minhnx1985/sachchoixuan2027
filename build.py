@@ -102,7 +102,11 @@ def build(pack, out):
         action = ''
         if state in ('live','preorder') and url.scheme == 'https' and url.hostname:
             sales = True
-            action = link(url.geturl(), ('Mua ' if state=='live' else 'Đặt trước ')+ed['label'].lower(),'class="cta"')
+            default_label = ('Mua ' if state=='live' else 'Đặt trước ')+ed['label'].lower()
+            order_label = ed.get('orderLabel') or default_label
+            aria_label = f'{default_label} tại Nhã Nam' if url.hostname == 'nhanam.vn' else default_label
+            attrs = f'class="cta" target="_blank" rel="noopener noreferrer" aria-label="{escape(aria_label, quote=True)}"'
+            action = '<div class="edition-order">'+link(url.geturl(),order_label,attrs)+'</div>'
         elif state == 'soldOut':
             action = para('Đã hết lượt đặt của ấn bản này.')
         else:

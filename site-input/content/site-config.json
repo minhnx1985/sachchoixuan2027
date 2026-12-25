@@ -93,8 +93,9 @@
       "numberedPrintRun": null,
       "priceVnd": 450000,
       "artworkPath": null,
-      "orderUrl": null,
-      "salesState": "pending"
+      "orderUrl": "https://nhanam.vn/sach-choi-xuan-nha-tap-1",
+      "salesState": "live",
+      "orderLabel": "Mua tại Nhã Nam"
     },
     {
       "id": "ban-dac-biet",
@@ -106,10 +107,11 @@
       "numberedPrintRun": 365,
       "priceVnd": 750000,
       "artworkPath": null,
-      "orderUrl": null,
-      "salesState": "pending",
+      "orderUrl": "https://nhanam.vn/sach-choi-xuan-nha-tap-1-ban-dac-biet",
+      "salesState": "live",
       "seal": "Đóng triện Nhã Nam",
-      "note": "Dành cho người sưu tầm và bạn thích sách đẹp."
+      "note": "Dành cho người sưu tầm và bạn thích sách đẹp.",
+      "orderLabel": "Mua tại Nhã Nam"
     }
   ],
   "mockup": {
