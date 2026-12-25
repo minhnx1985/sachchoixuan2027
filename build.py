@@ -6,6 +6,7 @@ import json
 import hashlib
 import re
 import shutil
+from unicodedata import normalize
 from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -20,12 +21,12 @@ ROLES = {'author': 'Tác giả', 'translator': 'Dịch', 'interviewer': 'Thực 
 def build(pack, out):
     out.mkdir(parents=True, exist_ok=True)
     def data(name):
-        return json.loads((pack / 'content' / (name + '.json')).read_text())
+        return json.loads(normalize('NFC', (pack / 'content' / (name + '.json')).read_text(encoding='utf-8')))
     toc, people, cfg = map(data, ['toc', 'contributors', 'site-config'])
     names = {p['id']: p['name'] for p in people}
     works = {k: [] for k in names}
     roles = {k: set() for k in names}
-    copy = (pack / 'COPY.md').read_text()
+    copy = normalize('NFC', (pack / 'COPY.md').read_text(encoding='utf-8'))
     def blocks(section):
         return re.split(r'\n\n+', copy.split('\n## ' + section + '\n')[1].split('\n## ')[0].strip())
     def para(s):
@@ -255,7 +256,7 @@ def build(pack, out):
         ('Mã ISBN', specs['isbn']),
     ]
     book_info = '<div class="book-info"><h3>Thông tin ấn phẩm</h3><dl>' + ''.join('<div><dt>'+escape(k)+':</dt><dd>'+escape(v)+'</dd></div>' for k,v in fields) + '</dl><p>Sách do '+escape(cfg['brand'])+' và '+escape(cfg['publisher'])+' liên kết ấn hành.</p></div>'
-    html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{meta[0]}</title><meta name="description" content="{meta[1]}"><meta property="og:title" content="{meta[0]}"><meta property="og:description" content="{meta[1]}"><meta property="og:type" content="website">{social}<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="stylesheet" href="/style.css"><script defer src="/main.js"></script><script defer src="/visits.js"></script></head><body>
+    html = f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{meta[0]}</title><meta name="description" content="{meta[1]}"><meta property="og:title" content="{meta[0]}"><meta property="og:description" content="{meta[1]}"><meta property="og:type" content="website">{social}<link rel="icon" href="/brand/favicon.ico" sizes="any"><link rel="preload" href="/fonts/gelasio-regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/main.js"></script><script defer src="/visits.js"></script></head><body>
 <a class="skip" href="#main">Đến nội dung chính</a><header><a class="brand-link" href="#main"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"></a><nav>{nav}{purchase}</nav></header><main id="main">
 <section class="hero"><div><div class="series"><span lang="zh">雅集</span> NHÃ TẬP I</div><h1>Sách chơi <span>xuân</span></h1><div class="year">Đinh Mùi 2027</div><h2>{hero[1].strip('*')}</h2>{para(hero[2])}{hero_actions}</div><figure><img src="{cover_path}" width="{cover_width}" height="{cover_height}" srcset="{', '.join(cover_variants)}" sizes="(max-width:640px) 280px, (max-width:780px) 36vw, min(35vw, 442px)" fetchpriority="high" alt="{hero[-1].split(' · ')[1]}"></figure></section>
 <section id="mo-sach" class="intro"><div class="opening-title"><h2>Mở sách đầu năm</h2><img class="sprig" loading="lazy" src="/art/flower.webp" width="345" height="366" alt=""></div><div>{''.join(map(para,blocks('Mở sách đầu năm')))}</div>{mockup_html}</section>
@@ -265,8 +266,8 @@ def build(pack, out):
 {sample_section}
 <section id="an-ban"><div class="edition-title"><h2>Các ấn bản</h2><img loading="lazy" src="/art/goat.webp" width="330" height="343" alt=""></div>{book_info}<div class="editions">{''.join(editions)}</div>{dealers_html}{para('Thông tin đặt sách sẽ được cập nhật tại đây.') if pending and not has_retailers else ''}</section></main>
 <footer><div class="publisher"><img class="brand-logo" src="/brand/nha-nam.png" width="216" height="209" alt="Nhã Nam"><img class="publisher-logo" src="/brand/nxb-ha-noi.png" width="512" height="512" alt="Nhà xuất bản Hà Nội"><div class="publisher-meta"><span>Nhã Nam * Nhà xuất bản Hà Nội</span><small class="visit-counter" id="visit-counter" hidden title="Ghi nhận từ khi bật bộ đếm, một lần mỗi phiên tab trong 24 giờ."></small></div></div>{purchase}</footer><dialog aria-labelledby="dialog-title"><button class="close" autofocus>Đóng</button><div class="profile"></div></dialog>{''.join(profiles)}</body></html>'''
-    (out/'index.html').write_text(html)
-    for name in ['brand/nha-nam.png', 'brand/nxb-ha-noi.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js', 'visits.js']:
+    (out/'index.html').write_text(normalize('NFC', html), encoding='utf-8')
+    for name in ['brand/nha-nam.png', 'brand/nxb-ha-noi.png', 'brand/favicon.ico', 'art/flower.webp', 'art/goat.webp', 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js', 'style.css', 'main.js', 'visits.js', 'fonts/gelasio-regular.ttf', 'fonts/gelasio-italic.ttf', 'fonts/arimo-regular.ttf', 'fonts/noto-serif-sc-title.woff2', 'fonts/gelasio-OFL.txt', 'fonts/arimo-OFL.txt', 'fonts/noto-serif-sc-OFL.txt']:
         asset(ROOT/name,name)
 
 
