@@ -47,8 +47,16 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
     await p.locator('input').fill(alias);
     const card=p.locator('.person:visible');
     assert.equal(await card.last().locator('span').last().textContent(),name);
+    if(name==='Uyên Thiểm') {
+      assert.equal(await card.locator('.avatar img').count(),0);
+      assert.equal(await card.locator('.avatar').textContent(),'UT');
+    }
     await card.click();
-    await p.locator('.profile img').evaluate(e=>e.decode());
+    if(name==='Uyên Thiểm') {
+      assert.equal(await p.locator('.profile img').count(),0);
+      assert.equal(await p.locator('.profile .avatar').textContent(),'UT');
+      assert.match(await p.locator('.profile').innerText(),/Châu chấu và dế chuông/);
+    } else await p.locator('.profile img').evaluate(e=>e.decode());
     await p.mouse.click(2,2);
     assert.equal(await p.locator('dialog[open]').count(),0);
   }
