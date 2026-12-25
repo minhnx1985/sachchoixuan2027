@@ -153,18 +153,41 @@ require('node:child_process').execFileSync('python3',['fixtures.py',tmp]);
   const dealerLinks = p.locator('#dat-mua .dealer-link:not(.dealer-link--publisher)');
   assert.equal(await p.locator('#dat-mua h3').textContent(),'Đặt mua sách tại đây:');
   assert.deepEqual(await dealerLinks.evaluateAll(links => links.map(a=>a.getAttribute('href'))),[
+    'https://tiki.vn/product-p279910928.html?spid=279910938',
+    'https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i.html',
+    'https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i-an-ban-dac-biet-s365-bia-cung.html',
     'https://www.facebook.com/binhbanbookofficial', 'https://www.facebook.com/sach.thanhvinh',
-    'https://www.facebook.com/TiemSachNhungvisao', 'https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i.html'
+    'https://www.facebook.com/TiemSachNhungvisao',
+    'https://www.facebook.com/congio.langthang.9/posts/pfbid026fQzEotcRZhq1fMBwHMoEbZAiWf1jPXLYLJcgkuF2R97ABQQBJjAogp42Y8hXvrYl'
   ]);
   await p.locator('#dat-mua').scrollIntoViewIfNeeded();
-  assert.equal(await dealerLinks.count(),4);
+  assert.equal(await dealerLinks.count(),7);
+  const regularFahasa=p.getByRole('link',{name:'FAHASA Bản thường',exact:true});
+  const specialFahasa=p.getByRole('link',{name:'FAHASA Bản đặc biệt',exact:true});
+  const hoang=p.getByRole('link',{name:'Hoàng Thu Phố',exact:true});
+  const tiki=p.getByRole('link',{name:'Tiki',exact:true});
+  for(const card of [regularFahasa,specialFahasa]) assert.equal(await card.locator('img').getAttribute('src'),'/images/dealers/fahasa.webp');
+  assert.equal(await tiki.locator('img').getAttribute('src'),'/images/dealers/tiki.webp');
+  assert.equal(await hoang.locator('img,.dealer-logo').count(),0);
+  assert.equal(await hoang.evaluate(e=>getComputedStyle(e).justifyContent),'center');
+  for(const card of [specialFahasa,hoang,tiki]) {
+    const href=await card.getAttribute('href');
+    // Simulate actual link navigation without contacting third-party sellers.
+    await ctx.route(href,r=>r.fulfill({status:200,contentType:'text/html',body:'<title>Test purchase destination</title>'}));
+    const [popup]=await Promise.all([p.waitForEvent('popup'),card.click()]);
+    await popup.waitForLoadState('domcontentloaded');
+    assert.equal(popup.url(),href);
+    await popup.close();await ctx.unroute(href);
+  }
   assert.ok(await dealerLinks.evaluateAll(links => links.every(a=>a.target==='_blank' && a.rel.includes('noopener') && a.getBoundingClientRect().height>=44)));
   for(const logo of await p.locator('#dat-mua img').all()) { await logo.evaluate(i=>i.decode()); assert.ok(await logo.evaluate(i=>i.naturalWidth>0)); }
-  assert.equal(await p.locator('#dat-mua img').count(),6);
-  assert.equal(await p.locator('#dat-mua .dealer-link').count(),6);
+  assert.equal(await p.locator('#dat-mua img').count(),8);
+  assert.equal(await p.locator('#dat-mua .dealer-link').count(),9);
   assert.equal(await p.locator('#dat-mua .dealer-link .dealer-link').count(),0);
   const dealerBoxes=await p.locator('#dat-mua .dealer-link').evaluateAll(links=>links.map(a=>a.getBoundingClientRect().toJSON()));
   assert.ok(dealerBoxes.every(box=>Math.abs(box.width-dealerBoxes[0].width)<1 && Math.abs(box.height-dealerBoxes[0].height)<1));
+  assert.equal(new Set(dealerBoxes.map(b=>Math.round(b.x))).size,3);
+  assert.equal(new Set(dealerBoxes.map(b=>Math.round(b.y))).size,3);
   assert.ok(await p.locator('#dat-mua img').evaluateAll(images => images.every(img=>getComputedStyle(img).mixBlendMode==='multiply')));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.mouse.move(0,0);

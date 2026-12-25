@@ -123,6 +123,30 @@
   },
   "dealers": [
     {
+      "id": "tiki",
+      "name": "Tiki",
+      "orderUrl": "https://tiki.vn/product-p279910928.html?spid=279910938",
+      "logoSource": "https://salt.tikicdn.com/ts/upload/0e/07/78/ee828743c9afa9792cf20d75995e134e.png",
+      "identitySource": "https://tiki.vn/"
+    },
+    {
+      "id": "fahasa",
+      "name": "FAHASA",
+      "orderUrl": "https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i.html",
+      "logoSource": "https://fahasasg.com.vn/wp-content/uploads/2024/03/cropped-FAHSA-ICON-192x192.png",
+      "identitySource": "https://fahasasg.com.vn/",
+      "edition": "Bản thường"
+    },
+    {
+      "id": "fahasa-special",
+      "name": "FAHASA",
+      "orderUrl": "https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i-an-ban-dac-biet-s365-bia-cung.html",
+      "logoSource": "https://fahasasg.com.vn/wp-content/uploads/2024/03/cropped-FAHSA-ICON-192x192.png",
+      "identitySource": "https://fahasasg.com.vn/",
+      "edition": "Bản đặc biệt",
+      "logoId": "fahasa"
+    },
+    {
       "id": "binh-ban-book",
       "name": "Bình Bán Book",
       "orderUrl": "https://www.facebook.com/binhbanbookofficial",
@@ -144,11 +168,9 @@
       "identitySource": "https://nhungvisao.com/"
     },
     {
-      "id": "fahasa",
-      "name": "FAHASA",
-      "orderUrl": "https://www.fahasa.com/sach-choi-xuan-dinh-mui-2027-nha-tap-i.html",
-      "logoSource": "https://fahasasg.com.vn/wp-content/uploads/2024/03/cropped-FAHSA-ICON-192x192.png",
-      "identitySource": "https://fahasasg.com.vn/"
+      "id": "hoang-thu-pho",
+      "name": "Hoàng Thu Phố",
+      "orderUrl": "https://www.facebook.com/congio.langthang.9/posts/pfbid026fQzEotcRZhq1fMBwHMoEbZAiWf1jPXLYLJcgkuF2R97ABQQBJjAogp42Y8hXvrYl"
     }
   ]
 }

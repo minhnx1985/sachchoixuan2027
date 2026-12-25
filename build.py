@@ -132,16 +132,21 @@ def build(pack, out):
     for dealer in cfg.get('dealers', []):
         did = dealer['id']
         url = urlsplit(dealer['orderUrl'])
-        if not re.fullmatch(r'[a-z0-9-]+', did) or url.scheme != 'https' or url.hostname not in {'www.facebook.com', 'www.fahasa.com'}:
+        if not re.fullmatch(r'[a-z0-9-]+', did) or url.scheme != 'https' or url.hostname not in {'www.facebook.com', 'www.fahasa.com', 'tiki.vn'}:
             continue
         image = ''
-        source = pack/'assets'/'dealers'/f'{did}.webp'
-        if source.is_file():
-            dest = f'images/dealers/{did}.webp'
-            asset(source, dest)
-            image = f'<img src="/{dest}" width="160" height="54" alt="" loading="lazy" decoding="async">'
+        logo_id = dealer.get('logoId', did)
+        if re.fullmatch(r'[a-z0-9-]+', logo_id):
+            source = pack/'assets'/'dealers'/f'{logo_id}.webp'
+            if source.is_file():
+                dest = f'images/dealers/{logo_id}.webp'
+                asset(source, dest)
+                image = f'<span class="dealer-logo"><img src="/{dest}" width="160" height="54" alt="" loading="lazy" decoding="async"></span>'
         name = escape(dealer['name'])
-        dealer_links.append(f'<a class="dealer-link" href="{escape(dealer["orderUrl"], quote=True)}" target="_blank" rel="noopener noreferrer"><span class="dealer-logo">{image}</span><span>{name}</span></a>')
+        edition = dealer.get('edition')
+        label = name + ('<br><span class="dealer-edition">'+escape(edition)+'</span>' if edition else '')
+        dealer_class = 'dealer-link' if image else 'dealer-link dealer-link--text'
+        dealer_links.append(f'<a class="{dealer_class}" href="{escape(dealer["orderUrl"], quote=True)}" target="_blank" rel="noopener noreferrer">{image}<span>{label}</span></a>')
     has_retailers = bool(dealer_links or publisher_orders)
     dealer_grid_class = 'dealer-links dealer-links--publisher' if publisher_orders else 'dealer-links'
     dealers_html = '<div class="dealer-orders" id="dat-mua"><h3>Đặt mua sách tại đây:</h3><div class="'+dealer_grid_class+'">'+''.join(publisher_orders+dealer_links)+'</div></div>' if has_retailers else ''
