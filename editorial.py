@@ -102,7 +102,7 @@ PROFILE_NOTES = {
     'nguyen-thi-thu-hue': 'Trong “Giấc mơ tái sinh”, sau một bữa rượu, Danh rủ mấy người bạn đến ủng hộ cơ sở dịch vụ em mình vừa mở. Một người trong nhóm vốn rất ngại để người khác chạm vào mình.',
     'nguyen-truong-quy': 'Anh viết “Gió ơi đưa hồn về làng cũ” từ một thắc mắc khi nghe nhạc tiền chiến: sao các nhạc sĩ sống ở thành thị lại có nhiều bài nhớ làng quê đến thế?',
     'nguyen-vinh-tien': 'Anh góp bài thơ “Sớm Xuân” và ca khúc “Mùa xuân đẹp nhất”. Bản nhạc in ở cuối sách, có cả phần lời.',
-    'nhuoc-lac': 'Nhược Lạc viết thơ và tản văn về đời sống thường ngày. Chị góp bài thơ “14”, in ở trang 134–135 của Nhã Tập I.',
+    'nhuoc-lac': 'Nhược Lạc viết thơ và tản văn về đời sống thường ngày. Chị góp bài thơ “14” trong Nhã Tập I.',
     'ocean-vuong': 'Ocean Vuong viết “Gửi Sara” cho cô em họ bảy tuổi, người từng hỏi anh viết để làm gì. Linh Vũ dịch bài thơ sang tiếng Việt.',
     'pham-cong-luan': 'Ông khảo lại cách bài trí các quán cà phê Sài Gòn xưa. Tư liệu về những quán đầu tiên rất ít; riêng quán ở khách sạn Continental còn ảnh chụp những chiếc ghế mây kê dọc hành lang.',
     'pham-trung-tuyen': 'Anh kể về bà mình trong “Dưới tro còn đó than hồng”. Tối nào bà cũng vun than vào giữa bếp, phủ một lớp tro. Sáng hôm sau chỉ cần bới tro, thêm nắm rạ khô là nhóm được lửa.',
